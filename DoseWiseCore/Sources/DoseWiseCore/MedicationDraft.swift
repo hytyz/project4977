@@ -1,0 +1,74 @@
+public enum DoseFrequency: String, Sendable, Codable, CaseIterable {
+  case onceDaily
+  case twiceDaily
+  case threeTimesDaily
+  case fourTimesDaily
+  case everyFewHours
+  case weekly
+  case asNeeded
+  case notStated
+}
+
+public enum MealTiming: String, Sendable, Codable, CaseIterable {
+  case withFood
+  case beforeFood
+  case afterFood
+  case onEmptyStomach
+  case noInstruction
+}
+
+public enum Field: String, Sendable, Codable, CaseIterable, Hashable {
+  case drugName
+  case activeIngredients
+  case strength
+  case doseAmount
+  case frequency
+  case intervalHours
+  case mealTiming
+  case durationDays
+  case warnings
+}
+
+public struct MedicationDraft: Sendable, Equatable, Codable {
+  public var drugName: String
+  public var activeIngredients: [String]
+  public var strength: String?
+  public var doseAmount: String?
+  public var frequency: DoseFrequency
+  public var intervalHours: Int?
+  public var mealTiming: MealTiming
+  public var durationDays: Int?
+  public var warnings: [String]
+
+  public init(
+    drugName: String = "",
+    activeIngredients: [String] = [],
+    strength: String? = nil,
+    doseAmount: String? = nil,
+    frequency: DoseFrequency = .notStated,
+    intervalHours: Int? = nil,
+    mealTiming: MealTiming = .noInstruction,
+    durationDays: Int? = nil,
+    warnings: [String] = []
+  ) {
+    self.drugName = drugName
+    self.activeIngredients = activeIngredients
+    self.strength = strength
+    self.doseAmount = doseAmount
+    self.frequency = frequency
+    self.intervalHours = intervalHours
+    self.mealTiming = mealTiming
+    self.durationDays = durationDays
+    self.warnings = warnings
+  }
+}
+
+public struct OCRLine: Sendable, Equatable, Codable {
+  public let text: String
+  public let confidence: Double
+
+  public init(text: String, confidence: Double) {
+    self.text = text
+    self.confidence = confidence
+  }
+}
