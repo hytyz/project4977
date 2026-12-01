@@ -136,3 +136,8 @@ func defaultScheduleSetsAWeekdayOnlyForWeekly(frequency: DoseFrequency) {
     ScheduleBuilder.staleDoseIDs(existing: existing, wanted: [date(15, 18)], now: now)
       == ["moved"])
 }
+
+@Test(arguments: DoseFrequency.allCases)
+func onlyAsNeededAndNotStatedHaveNoScheduledDoses(frequency: DoseFrequency) {
+  #expect(frequency.hasScheduledDoses == ![.asNeeded, .notStated].contains(frequency))
+}

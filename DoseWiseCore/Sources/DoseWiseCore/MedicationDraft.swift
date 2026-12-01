@@ -7,6 +7,10 @@ public enum DoseFrequency: String, Sendable, Codable, CaseIterable {
   case weekly
   case asNeeded
   case notStated
+
+  public var hasScheduledDoses: Bool {
+    self != .asNeeded && self != .notStated
+  }
 }
 
 public enum MealTiming: String, Sendable, Codable, CaseIterable {
