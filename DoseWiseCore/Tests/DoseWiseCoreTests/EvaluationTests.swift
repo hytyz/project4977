@@ -1,0 +1,81 @@
+import DoseWiseCore
+import Testing
+
+private let lines = [
+  OCRLine(text: "AMOXICILLIN 500mg", confidence: 0.95),
+  OCRLine(text: "Take 1 capsule three times daily for 10 days", confidence: 0.95),
+]
+
+private let expected = MedicationDraft(
+  drugName: "Amoxicillin",
+  activeIngredients: ["amoxicillin"],
+  strength: "500 mg",
+  doseAmount: "1 capsule",
+  frequency: .threeTimesDaily,
+  durationDays: 10
+)
+
+private func score(_ extracted: MedicationDraft) -> LabelScore {
+  Evaluation.score(
+    label: "amox",
+    expected: expected,
+    extracted: extracted,
+    concerns: Grounding.validate(extracted, against: lines),
+    lines: lines
+  )
+}
+
+@Test func perfectExtractionScoresClean() {
+  let result = score(expected)
+  #expect(result.wrongFields.isEmpty)
+  #expect(result.flaggedFields.isEmpty)
+  #expect(result.inventedNumbers == 0)
+}
+
+@Test func normalisationAppliesBeforeComparison() {
+  var extracted = expected
+  extracted.drugName = "AMOXICILLIN"
+  extracted.strength = "500mg"
+  extracted.activeIngredients = ["Amoxicillin", ""]
+  #expect(score(extracted).wrongFields.isEmpty)
+}
+
+@Test func inventedNumberIsWrongFlaggedAndCounted() {
+  var extracted = expected
+  extracted.strength = "750 mg"
+  extracted.durationDays = 14
+  let result = score(extracted)
+  #expect(result.wrongFields == [.strength, .durationDays])
+  #expect(result.flaggedFields == [.strength, .durationDays])
+  #expect(result.inventedNumbers == 2)
+  #expect(result.inventedNumbersFlagged == 2)
+}
+
+@Test func unflaggedWrongEnumLowersRecall() {
+  var extracted = expected
+  extracted.frequency = .twiceDaily
+  let summary = Evaluation.summarize([score(expected), score(extracted)])
+  #expect(summary.labels == 2)
+  #expect(summary.overallAccuracy == 17.0 / 18.0)
+  #expect(summary.flagRecall == 0)
+  #expect(summary.flagPrecision == nil)
+  #expect(summary.fieldAccuracy[.frequency] == 0.5)
+  #expect(summary.fieldAccuracy[.drugName] == 1)
+}
+
+@Test func emptyEvaluation() {
+  let summary = Evaluation.summarize([])
+  #expect(summary.overallAccuracy == nil)
+  #expect(summary.flagRecall == nil)
+  #expect(Evaluation.markdownTable(summary).contains("| Field accuracy (overall) | n/a |"))
+}
+
+@Test func markdownTableReportsPercentages() {
+  var extracted = expected
+  extracted.strength = "750 mg"
+  let table = Evaluation.markdownTable(Evaluation.summarize([score(extracted)]))
+  #expect(table.hasPrefix("| Measure | Result |\n|---|---|"))
+  #expect(table.contains("| Flag recall | 100 % |"))
+  #expect(table.contains("| Invented numbers flagged | 1 / 1 |"))
+  #expect(table.contains("| Accuracy: strength | 0 % |"))
+}
