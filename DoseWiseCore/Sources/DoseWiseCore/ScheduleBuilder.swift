@@ -46,6 +46,38 @@ public struct DailyAnchors: Sendable, Equatable, Codable {
   )
 }
 
+public struct DoseSchedule: Sendable, Equatable, Codable {
+  public var times: [TimeOfDay]
+  public var weekday: Int?
+
+  public init(times: [TimeOfDay], weekday: Int?) {
+    self.times = times
+    self.weekday = weekday
+  }
+
+  public static func defaults(
+    for draft: MedicationDraft,
+    anchors: DailyAnchors,
+    startingOn start: Date,
+    calendar: Calendar
+  ) -> DoseSchedule {
+    DoseSchedule(
+      times: ScheduleBuilder.defaultTimes(
+        frequency: draft.frequency,
+        mealTiming: draft.mealTiming,
+        anchors: anchors,
+        intervalHours: draft.intervalHours
+      ),
+      weekday: draft.frequency == .weekly ? calendar.component(.weekday, from: start) : nil
+    )
+  }
+
+  public func occurrences(from start: Date, until end: Date, calendar: Calendar) -> [Date] {
+    ScheduleBuilder.occurrences(
+      of: times, weekday: weekday, from: start, until: end, calendar: calendar)
+  }
+}
+
 public enum ScheduleBuilder {
   public static let mealOffsetMinutes = 30
 
@@ -109,6 +141,30 @@ public enum ScheduleBuilder {
   public static func newOccurrences(wanted: [Date], existing: [Date]) -> [Date] {
     let known = Set(existing)
     return wanted.filter { !known.contains($0) }
+  }
+
+  public static let lookbackDays = 7
+  public static let horizonDays = 7
+
+  public static func window(
+    start: Date,
+    end: Date?,
+    now: Date,
+    calendar: Calendar
+  ) -> DateInterval? {
+    let earliest = calendar.date(byAdding: .day, value: -lookbackDays, to: now) ?? now
+    let latest = calendar.date(byAdding: .day, value: horizonDays, to: now) ?? now
+    let from = max(start, earliest)
+    let until = min(end ?? latest, latest)
+    return from < until ? DateInterval(start: from, end: until) : nil
+  }
+
+  public static func staleDoseIDs(existing: [DoseRecord], wanted: [Date], now: Date) -> [String] {
+    let keep = Set(wanted)
+    return
+      existing
+      .filter { $0.status == .pending && $0.scheduledAt > now && !keep.contains($0.scheduledAt) }
+      .map(\.id)
   }
 
   private static func mealOffset(_ timing: MealTiming) -> Int {

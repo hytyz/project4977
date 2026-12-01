@@ -99,3 +99,40 @@ func endDateCountsWholeDays(days: Int?, expected: Date?) {
     ScheduleBuilder.newOccurrences(wanted: wanted, existing: [date(1, 8)])
       == [date(1, 18), date(2, 8)])
 }
+
+@Test(arguments: DoseFrequency.allCases)
+func defaultScheduleSetsAWeekdayOnlyForWeekly(frequency: DoseFrequency) {
+  let draft = MedicationDraft(frequency: frequency, intervalHours: 8)
+  let schedule = DoseSchedule.defaults(
+    for: draft, anchors: .standard, startingOn: date(1, 10), calendar: vancouver)
+  #expect(schedule.weekday == (frequency == .weekly ? 3 : nil))
+  #expect(
+    schedule.times
+      == ScheduleBuilder.defaultTimes(
+        frequency: frequency, mealTiming: .noInstruction, intervalHours: 8))
+}
+
+@Test func windowLooksBackAWeekAndAheadAWeek() {
+  let now = date(15, 12)
+  #expect(
+    ScheduleBuilder.window(start: date(1), end: nil, now: now, calendar: vancouver)
+      == DateInterval(start: date(8, 12), end: date(22, 12)))
+  #expect(
+    ScheduleBuilder.window(start: date(14, 9), end: date(18), now: now, calendar: vancouver)
+      == DateInterval(start: date(14, 9), end: date(18)))
+  #expect(
+    ScheduleBuilder.window(start: date(1), end: date(5), now: now, calendar: vancouver) == nil)
+}
+
+@Test func staleDosesAreFuturePendingOnesNoLongerWanted() {
+  let now = date(15, 12)
+  let existing = [
+    DoseRecord(id: "past", medicationID: "m", scheduledAt: date(15, 8), status: .pending),
+    DoseRecord(id: "kept", medicationID: "m", scheduledAt: date(15, 18), status: .pending),
+    DoseRecord(id: "moved", medicationID: "m", scheduledAt: date(15, 20), status: .pending),
+    DoseRecord(id: "taken", medicationID: "m", scheduledAt: date(15, 21), status: .taken),
+  ]
+  #expect(
+    ScheduleBuilder.staleDoseIDs(existing: existing, wanted: [date(15, 18)], now: now)
+      == ["moved"])
+}
