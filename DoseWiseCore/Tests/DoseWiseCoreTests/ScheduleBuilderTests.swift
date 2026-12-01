@@ -1,0 +1,101 @@
+import DoseWiseCore
+import Foundation
+import Testing
+
+private let vancouver: Calendar = {
+  var calendar = Calendar(identifier: .gregorian)
+  calendar.timeZone = TimeZone(identifier: "America/Vancouver")!
+  return calendar
+}()
+
+private func date(_ day: Int, _ hour: Int = 0, _ minute: Int = 0, month: Int = 12) -> Date {
+  vancouver.date(
+    from: DateComponents(year: 2026, month: month, day: day, hour: hour, minute: minute))!
+}
+
+private func t(_ hour: Int, _ minute: Int = 0) -> TimeOfDay {
+  TimeOfDay(hour: hour, minute: minute)
+}
+
+@Test(arguments: [
+  (DoseFrequency.onceDaily, MealTiming.noInstruction, [t(8)]),
+  (.onceDaily, .beforeFood, [t(7, 30)]),
+  (.onceDaily, .afterFood, [t(8, 30)]),
+  (.twiceDaily, .withFood, [t(8), t(18)]),
+  (.twiceDaily, .afterFood, [t(8, 30), t(18, 30)]),
+  (.threeTimesDaily, .onEmptyStomach, [t(8), t(12), t(18)]),
+  (.fourTimesDaily, .beforeFood, [t(7, 30), t(11, 30), t(17, 30), t(21, 30)]),
+  (.weekly, .noInstruction, [t(8)]),
+  (.everyFewHours, .afterFood, []),
+  (.asNeeded, .withFood, []),
+  (.notStated, .noInstruction, []),
+])
+func defaultTimes(frequency: DoseFrequency, meal: MealTiming, expected: [TimeOfDay]) {
+  #expect(ScheduleBuilder.defaultTimes(frequency: frequency, mealTiming: meal) == expected)
+}
+
+@Test(arguments: [
+  (8, nil as TimeOfDay?, [t(8), t(16)]),
+  (6, nil, [t(8), t(14), t(20)]),
+  (4, t(6), [t(6), t(10), t(14), t(18), t(22)]),
+  (24, nil, [t(8)]),
+  (0, nil, []),
+])
+func everyFewHoursRunsWhileAwake(hours: Int, first: TimeOfDay?, expected: [TimeOfDay]) {
+  let times = ScheduleBuilder.defaultTimes(
+    frequency: .everyFewHours, mealTiming: .afterFood, intervalHours: hours, firstDose: first)
+  #expect(times == expected)
+}
+
+@Test func weeklyUsesChosenTimeAndMealShift() {
+  let times = ScheduleBuilder.defaultTimes(
+    frequency: .weekly, mealTiming: .beforeFood, firstDose: t(9))
+  #expect(times == [t(8, 30)])
+}
+
+@Test func timeOfDayClampsToTheSameDay() {
+  #expect(t(0, 10).adding(minutes: -30) == t(0))
+  #expect(t(23, 50).adding(minutes: 30) == t(23, 59))
+}
+
+@Test func occurrencesSpanDaysAndRespectBounds() {
+  let doses = ScheduleBuilder.occurrences(
+    of: [t(18), t(8)], from: date(1, 9), until: date(3, 9), calendar: vancouver)
+  #expect(doses == [date(1, 18), date(2, 8), date(2, 18), date(3, 8)])
+}
+
+@Test func weeklyOccurrencesFallOnTheChosenWeekday() {
+  let doses = ScheduleBuilder.occurrences(
+    of: [t(8)], weekday: 2, from: date(1), until: date(22), calendar: vancouver)
+  #expect(doses == [date(7, 8), date(14, 8), date(21, 8)])
+}
+
+@Test func occurrencesKeepLocalTimeAcrossDaylightSaving() {
+  let doses = ScheduleBuilder.occurrences(
+    of: [t(8)], from: date(7, month: 3), until: date(10, month: 3), calendar: vancouver)
+  #expect(doses.map { vancouver.component(.hour, from: $0) } == [8, 8, 8])
+  #expect(doses[1].timeIntervalSince(doses[0]) == 23 * 3600)
+}
+
+@Test func occurrencesAreEmptyForEmptyOrBackwardRanges() {
+  #expect(
+    ScheduleBuilder.occurrences(of: [], from: date(1), until: date(5), calendar: vancouver)
+      .isEmpty)
+  #expect(
+    ScheduleBuilder.occurrences(of: [t(8)], from: date(5), until: date(1), calendar: vancouver)
+      .isEmpty)
+}
+
+@Test(arguments: [(10, date(11)), (nil, nil)] as [(Int?, Date?)])
+func endDateCountsWholeDays(days: Int?, expected: Date?) {
+  #expect(
+    ScheduleBuilder.endDate(start: date(1, 15), durationDays: days, calendar: vancouver)
+      == expected)
+}
+
+@Test func newOccurrencesSkipsKnownDates() {
+  let wanted = [date(1, 8), date(1, 18), date(2, 8)]
+  #expect(
+    ScheduleBuilder.newOccurrences(wanted: wanted, existing: [date(1, 8)])
+      == [date(1, 18), date(2, 8)])
+}
