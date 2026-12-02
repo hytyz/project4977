@@ -1,0 +1,57 @@
+import DoseWiseCore
+import SwiftUI
+
+struct FlaggedField<Content: View>: View {
+  let field: Field
+  let concerns: FieldConcerns
+  @Binding var acknowledged: Set<Field>
+  @ViewBuilder let content: Content
+
+  private var fieldConcerns: [Concern] { concerns[field] ?? [] }
+
+  var body: some View {
+    VStack(alignment: .leading, spacing: 8) {
+      content
+      if !fieldConcerns.isEmpty {
+        VStack(alignment: .leading, spacing: 6) {
+          ForEach(fieldConcerns, id: \.self) { concern in
+            Label(concern.message, systemImage: "exclamationmark.triangle.fill")
+              .font(.subheadline)
+              .foregroundStyle(.orange)
+          }
+          Toggle("I checked this against the label", isOn: acknowledgedBinding)
+            .font(.subheadline)
+            .frame(minHeight: 44)
+        }
+        .accessibilityElement(children: .contain)
+        .accessibilityLabel("Needs checking")
+      }
+    }
+    .padding(.vertical, fieldConcerns.isEmpty ? 0 : 4)
+  }
+
+  private var acknowledgedBinding: Binding<Bool> {
+    Binding(
+      get: { acknowledged.contains(field) },
+      set: { isOn in
+        if isOn {
+          acknowledged.insert(field)
+        } else {
+          acknowledged.remove(field)
+        }
+      }
+    )
+  }
+}
+
+extension Concern {
+  var message: String {
+    switch self {
+    case .missing: String(localized: "Not found — please fill this in")
+    case .notFoundOnLabel: String(localized: "Not found on the label — please check")
+    case .inconsistent: String(localized: "This value looks unusual — please check")
+    case .lowConfidence: String(localized: "The label was hard to read here — please check")
+    case .approximate: String(localized: "Only partly matches the label — please check")
+    }
+  }
+}
