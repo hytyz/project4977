@@ -49,3 +49,17 @@ func resolveMapsBrandsToGenerics(names: [String], expected: Set<String>) {
 @Test func aMedicationIsNotADuplicateOfItself() {
   #expect(IngredientMatcher.duplicates(of: advil, against: [advil], brands: brands).isEmpty)
 }
+
+@Test func brandInsideALongerPrintedNameIsResolved() {
+  let resolved = IngredientMatcher.resolve(["TYLENOL EXTRA STRENGTH"], brands: brands)
+  #expect(resolved.contains("acetaminophen"))
+  #expect(!IngredientMatcher.resolve(["Tylenolx"], brands: brands).contains("acetaminophen"))
+}
+
+@Test func printedBrandNamesWarnAgainstGenerics() {
+  let printed = ActiveMedication(id: "9", name: "Tylenol Extra Strength 500 mg", ingredients: [])
+  let generic = ActiveMedication(id: "3", name: "Pain relief", ingredients: ["acetaminophen"])
+  #expect(
+    IngredientMatcher.duplicates(of: printed, against: [generic], brands: brands).map(\.ingredient)
+      == ["acetaminophen"])
+}

@@ -32,7 +32,13 @@ public enum IngredientMatcher {
       names
         .map(LabelNormalizer.normalize)
         .filter { !$0.isEmpty }
-        .flatMap { normalizedBrands[$0] ?? [$0] }
+        .flatMap { name in
+          normalizedBrands[name]
+            ?? [name]
+            + normalizedBrands
+            .filter { " \(name) ".contains(" \($0.key) ") }
+            .flatMap(\.value)
+        }
     )
   }
 
