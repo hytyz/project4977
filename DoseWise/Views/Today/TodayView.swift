@@ -9,12 +9,16 @@ struct TodayView: View {
   @Query(sort: [SortDescriptor(\Medication.drugName)]) private var medications: [Medication]
   @State private var error: StoreError?
   @State private var isScanning = false
+  @State private var remindersAllowed = true
+  @Environment(\.scenePhase) private var scenePhase
+  @Environment(\.openURL) private var openURL
 
   var body: some View {
     TimelineView(.everyMinute) { context in
       content(now: context.date)
     }
     .navigationTitle("Today")
+    .task(id: scenePhase) { remindersAllowed = await ReminderService().isAllowed() }
     .toolbar {
       Button("Scan a label", systemImage: "doc.viewfinder") { isScanning = true }
     }
@@ -32,6 +36,20 @@ struct TodayView: View {
       .flatMap { record in doses.first { $0.notificationID == record.id } }
     let asNeeded = medications.filter { $0.isActive && !$0.frequency.hasScheduledDoses }
     return List {
+      if !remindersAllowed && !medications.isEmpty {
+        Section {
+          Label(
+            "Reminders are off. Allow notifications for DoseWise to be reminded of each dose.",
+            systemImage: "bell.slash"
+          )
+          Button("Open Settings", systemImage: "gear") {
+            if let url = URL(string: UIApplication.openNotificationSettingsURLString) {
+              openURL(url)
+            }
+          }
+          .frame(minHeight: 44)
+        }
+      }
       if let next {
         Section("Next dose") {
           DoseRow(dose: next, now: now, grace: preferences.grace, onRecord: record)
