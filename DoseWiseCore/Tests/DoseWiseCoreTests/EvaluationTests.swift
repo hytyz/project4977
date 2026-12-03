@@ -52,16 +52,25 @@ private func score(_ extracted: MedicationDraft) -> LabelScore {
   #expect(result.inventedNumbersFlagged == 2)
 }
 
-@Test func unflaggedWrongEnumLowersRecall() {
+@Test func frequencyNotOnTheLabelIsWrongAndFlagged() {
   var extracted = expected
   extracted.frequency = .twiceDaily
   let summary = Evaluation.summarize([score(expected), score(extracted)])
   #expect(summary.labels == 2)
   #expect(summary.overallAccuracy == 17.0 / 18.0)
-  #expect(summary.flagRecall == 0)
-  #expect(summary.flagPrecision == nil)
+  #expect(summary.flagRecall == 1)
+  #expect(summary.flagPrecision == 1)
   #expect(summary.fieldAccuracy[.frequency] == 0.5)
   #expect(summary.fieldAccuracy[.drugName] == 1)
+}
+
+@Test func unflaggedWrongFieldLowersRecall() {
+  var extracted = expected
+  extracted.activeIngredients = []
+  let summary = Evaluation.summarize([score(extracted)])
+  #expect(summary.flagRecall == 0)
+  #expect(summary.flagPrecision == nil)
+  #expect(summary.fieldAccuracy[.activeIngredients] == 0)
 }
 
 @Test func emptyEvaluation() {

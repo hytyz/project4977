@@ -20,7 +20,7 @@ struct HowItWorksView: View {
       }
       Section("3. Check") {
         Text(
-          "DoseWise then compares every value with the label text. Anything it can't find, any number that isn't on the label, and any line that was hard to read is highlighted. You check each highlighted field, and nothing is saved until you confirm."
+          "DoseWise then compares every value with the label text. Anything it can't find, any number that isn't on the label, how often or food instructions the label doesn't seem to state, and any line that was hard to read are highlighted. You check each highlighted field, and nothing is saved until you confirm."
         )
       }
       Section("What is stored") {
@@ -31,6 +31,9 @@ struct HowItWorksView: View {
       Section("Limits") {
         Text(
           "The camera can misread small print, for example a 5 as a 6. The model can make mistakes. Always compare with your label. If automatic reading isn't available on this iPhone, you can enter the details yourself."
+        )
+        Text(
+          "DoseWise recognises common English and French wordings for how often and food instructions, and highlights anything else for you to check. Instructions such as \"at bedtime\" don't set the dose time, so check the times before you confirm."
         )
         Text(
           "DoseWise is not medical advice. It never suggests or changes a dose, and its duplicate-ingredient warning only covers a short list of common products."

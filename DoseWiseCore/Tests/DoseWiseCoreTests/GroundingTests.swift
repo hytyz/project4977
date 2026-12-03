@@ -82,7 +82,7 @@ func requiredFieldsAreMissing(field: Field, draft: MedicationDraft) {
 }
 
 @Test(arguments: DoseFrequency.allCases)
-func onlyNotStatedFrequencyIsFlagged(frequency: DoseFrequency) {
+func frequencyMustBeStatedOnTheLabel(frequency: DoseFrequency) {
   let concerns = Grounding.validate(
     with {
       $0.frequency = frequency
@@ -90,8 +90,34 @@ func onlyNotStatedFrequencyIsFlagged(frequency: DoseFrequency) {
     },
     against: label
   )
-  #expect((concerns[.frequency] == [.missing]) == (frequency == .notStated))
+  let expected: [Concern]? =
+    switch frequency {
+    case .notStated: [.missing]
+    case .threeTimesDaily, .everyFewHours: nil
+    default: [.notFoundOnLabel]
+    }
+  #expect(concerns[.frequency] == expected)
   #expect(concerns[.intervalHours] == nil)
+}
+
+@Test(arguments: [
+  (MealTiming.withFood, [Concern]?.none),
+  (.beforeFood, [.notFoundOnLabel]),
+  (.onEmptyStomach, [.notFoundOnLabel]),
+  (.noInstruction, [.missing]),
+])
+func mealTimingMustMatchTheLabel(timing: MealTiming, expected: [Concern]?) {
+  let concerns = Grounding.validate(with { $0.mealTiming = timing }, against: label)
+  #expect(concerns[.mealTiming] == expected)
+}
+
+@Test func noMealInstructionIsFineWhenTheLabelGivesNone() {
+  let lines = [OCRLine(text: "AMOXICILLIN 500mg Take 1 capsule three times daily", confidence: 0.9)]
+  let draft = with {
+    $0.mealTiming = .noInstruction
+    $0.durationDays = nil
+  }
+  #expect(Grounding.validate(draft, against: lines)[.mealTiming] == nil)
 }
 
 @Test(arguments: [

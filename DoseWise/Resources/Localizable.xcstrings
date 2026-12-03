@@ -471,12 +471,22 @@
         }
       }
     },
-    "DoseWise then compares every value with the label text. Anything it can't find, any number that isn't on the label, and any line that was hard to read is highlighted. You check each highlighted field, and nothing is saved until you confirm.": {
+    "DoseWise recognises common English and French wordings for how often and food instructions, and highlights anything else for you to check. Instructions such as \"at bedtime\" don't set the dose time, so check the times before you confirm.": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "DoseWise compare ensuite chaque valeur avec le texte de l'étiquette. Tout ce qu'il ne trouve pas, tout nombre absent de l'étiquette et toute ligne difficile à lire est mis en surbrillance. Vous vérifiez chaque champ en surbrillance, et rien n'est enregistré avant votre confirmation."
+            "value": "DoseWise reconnaît les formulations courantes, en anglais et en français, de la fréquence et des consignes alimentaires, et met en surbrillance tout le reste pour que vous le vérifiiez. Une consigne comme « au coucher » ne règle pas l'heure de la dose : vérifiez donc les heures avant de confirmer."
+          }
+        }
+      }
+    },
+    "DoseWise then compares every value with the label text. Anything it can't find, any number that isn't on the label, how often or food instructions the label doesn't seem to state, and any line that was hard to read are highlighted. You check each highlighted field, and nothing is saved until you confirm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise compare ensuite chaque valeur avec le texte de l'étiquette. Tout ce qu'il ne trouve pas, tout nombre absent de l'étiquette, une fréquence ou une consigne alimentaire que l'étiquette ne semble pas indiquer et toute ligne difficile à lire sont mis en surbrillance. Vous vérifiez chaque champ en surbrillance, et rien n'est enregistré avant votre confirmation."
           }
         }
       }

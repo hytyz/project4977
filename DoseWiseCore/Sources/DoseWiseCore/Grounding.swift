@@ -34,7 +34,8 @@ public enum Grounding {
         .doseAmount,
         check(optionalValues(draft.doseAmount)).union(missingIf(isBlank(draft.doseAmount)))
       ),
-      (.frequency, missingIf(draft.frequency == .notStated)),
+      (.frequency, frequencyConcerns(draft.frequency, label: label)),
+      (.mealTiming, mealTimingConcerns(draft.mealTiming, label: label)),
       (.intervalHours, intervalConcerns(draft, label: label, thresholds: thresholds)),
       (.durationDays, durationConcerns(draft, label: label, thresholds: thresholds)),
       (.warnings, check(draft.warnings)),
@@ -78,6 +79,21 @@ public enum Grounding {
         readPoorly ? Concern.lowConfidence : nil,
       ].compactMap { $0 }
     )
+  }
+
+  static func frequencyConcerns(_ frequency: DoseFrequency, label: NormalizedLabel) -> Set<Concern>
+  {
+    switch frequency {
+    case .notStated: [.missing]
+    default: label.frequencies.contains(frequency) ? [] : [.notFoundOnLabel]
+    }
+  }
+
+  static func mealTimingConcerns(_ timing: MealTiming, label: NormalizedLabel) -> Set<Concern> {
+    switch timing {
+    case .noInstruction: label.mealTimings.isEmpty ? [] : [.missing]
+    default: label.mealTimings.contains(timing) ? [] : [.notFoundOnLabel]
+    }
   }
 
   static func intervalConcerns(
@@ -134,6 +150,8 @@ struct NormalizedLabel {
   let tokens: Set<String>
   let numbers: Set<Decimal>
   let lines: [Line]
+  let frequencies: Set<DoseFrequency>
+  let mealTimings: Set<MealTiming>
 
   init(lines: [OCRLine]) {
     let joined = lines.map(\.text).joined(separator: " ")
@@ -141,6 +159,8 @@ struct NormalizedLabel {
     self.text = canonical.joined(separator: " ")
     self.tokens = Set(canonical)
     self.numbers = Set(LabelNormalizer.numbers(in: joined))
+    self.frequencies = ScheduleEvidence.frequencies(in: joined)
+    self.mealTimings = ScheduleEvidence.mealTimings(in: joined)
     self.lines = lines.map {
       Line(tokens: Set(Self.canonicalTokens(in: $0.text)), confidence: $0.confidence)
     }
