@@ -8,12 +8,20 @@ struct TodayView: View {
   @Query(sort: [SortDescriptor(\DoseEvent.scheduledAt)]) private var doses: [DoseEvent]
   @Query(sort: [SortDescriptor(\Medication.drugName)]) private var medications: [Medication]
   @State private var error: StoreError?
+  @State private var isScanning = false
 
   var body: some View {
     TimelineView(.everyMinute) { context in
       content(now: context.date)
     }
     .navigationTitle("Today")
+    .toolbar {
+      Button("Scan a label", systemImage: "doc.viewfinder") { isScanning = true }
+    }
+    .sheet(isPresented: $isScanning) {
+      NavigationStack { ScanFlowView() }
+        .interactiveDismissDisabled()
+    }
     .storeErrorAlert($error)
   }
 

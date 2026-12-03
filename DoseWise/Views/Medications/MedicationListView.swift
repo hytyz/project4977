@@ -5,6 +5,7 @@ import SwiftUI
 struct MedicationListView: View {
   @Query(sort: [SortDescriptor(\Medication.drugName)]) private var medications: [Medication]
   @State private var isAddingManually = false
+  @State private var isScanning = false
 
   var body: some View {
     let active = medications.filter(\.isActive)
@@ -34,11 +35,18 @@ struct MedicationListView: View {
     .navigationDestination(for: Medication.self) { MedicationDetailView(medication: $0) }
     .toolbar {
       ToolbarItem(placement: .primaryAction) {
-        Button("Add by hand", systemImage: "plus") { isAddingManually = true }
+        Menu("Add", systemImage: "plus") {
+          Button("Scan a label", systemImage: "doc.viewfinder") { isScanning = true }
+          Button("Enter by hand", systemImage: "keyboard") { isAddingManually = true }
+        }
       }
     }
     .sheet(isPresented: $isAddingManually) {
       NavigationStack { MedicationEditorView(mode: .add(sourceText: nil)) }
+    }
+    .sheet(isPresented: $isScanning) {
+      NavigationStack { ScanFlowView() }
+        .interactiveDismissDisabled()
     }
   }
 }

@@ -7,6 +7,11 @@ struct SettingsView: View {
   var body: some View {
     @Bindable var preferences = preferences
     Form {
+      Section("Label reading") {
+        Label(AIStatus.current.message, systemImage: "text.viewfinder")
+        NavigationLink("How this AI works") { HowItWorksView() }
+          .frame(minHeight: 44)
+      }
       Section {
         anchorPicker("Breakfast", \.breakfast)
         anchorPicker("Lunch", \.lunch)
