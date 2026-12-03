@@ -1,0 +1,1766 @@
+{
+  "sourceLanguage": "en",
+  "strings": {
+    "%@ and %@ both contain %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%1$@ et %2$@ contiennent tous les deux %3$@."
+          }
+        }
+      }
+    },
+    "%@ history": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique de %@"
+          }
+        }
+      }
+    },
+    "%lld missed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld manquées"
+          }
+        }
+      }
+    },
+    "%lld skipped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld sautées"
+          }
+        }
+      }
+    },
+    "%lld taken": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld prises"
+          }
+        }
+      }
+    },
+    "1. Read": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "1. Lire"
+          }
+        }
+      }
+    },
+    "2. Fill in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "2. Remplir"
+          }
+        }
+      }
+    },
+    "3. Check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "3. Vérifier"
+          }
+        }
+      }
+    },
+    "Active ingredients": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingrédients actifs"
+          }
+        }
+      }
+    },
+    "Active ingredients, separated by commas": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ingrédients actifs, séparés par des virgules"
+          }
+        }
+      }
+    },
+    "Add": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter"
+          }
+        }
+      }
+    },
+    "Add a dose time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter une heure de dose"
+          }
+        }
+      }
+    },
+    "Add a medication from the Medications tab.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajoutez un médicament dans l'onglet Médicaments."
+          }
+        }
+      }
+    },
+    "Add medication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ajouter un médicament"
+          }
+        }
+      }
+    },
+    "After food": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Après avoir mangé"
+          }
+        }
+      }
+    },
+    "Apple's Vision framework finds the text on your label and how sure it is about each line. The photo is deleted as soon as the text is read.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le cadre Vision d'Apple trouve le texte de votre étiquette et son degré de certitude pour chaque ligne. La photo est supprimée dès que le texte est lu."
+          }
+        }
+      }
+    },
+    "Apple's on-device language model copies the drug name, strength, dose, how often, food instructions, duration and warnings into a form. It is told to copy only what the label says and never to guess.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle de langage d'Apple, sur l'appareil, copie le nom du médicament, la concentration, la dose, la fréquence, les consignes de nourriture, la durée et les mises en garde dans un formulaire. Il doit copier seulement ce que dit l'étiquette et ne jamais deviner."
+          }
+        }
+      }
+    },
+    "As needed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Au besoin"
+          }
+        }
+      }
+    },
+    "Ask your pharmacist before taking them together.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Demandez à votre pharmacien avant de les prendre ensemble."
+          }
+        }
+      }
+    },
+    "Automatic reading isn't available right now. You can enter the details yourself.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lecture automatique n'est pas disponible pour le moment. Vous pouvez entrer les renseignements vous-même."
+          }
+        }
+      }
+    },
+    "Bedtime": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Coucher"
+          }
+        }
+      }
+    },
+    "Before food": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de manger"
+          }
+        }
+      }
+    },
+    "Before you confirm": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant de confirmer"
+          }
+        }
+      }
+    },
+    "Before you save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avant d'enregistrer"
+          }
+        }
+      }
+    },
+    "Breakfast": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Déjeuner"
+          }
+        }
+      }
+    },
+    "Cancel": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Check each highlighted field and tick it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez chaque champ en surbrillance et cochez-le."
+          }
+        }
+      }
+    },
+    "Check every detail against your label. Highlighted fields need your attention.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comparez chaque renseignement avec votre étiquette. Les champs en surbrillance demandent votre attention."
+          }
+        }
+      }
+    },
+    "Check the highlighted fields first": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérifiez d'abord les champs en surbrillance"
+          }
+        }
+      }
+    },
+    "Choose a photo": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisir une photo"
+          }
+        }
+      }
+    },
+    "Choose how often to take it.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Choisissez la fréquence de prise."
+          }
+        }
+      }
+    },
+    "Confirm and save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confirmer et enregistrer"
+          }
+        }
+      }
+    },
+    "Day of the week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jour de la semaine"
+          }
+        }
+      }
+    },
+    "Delete": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer"
+          }
+        }
+      }
+    },
+    "Delete %@ and its history?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Supprimer %@ et son historique?"
+          }
+        }
+      }
+    },
+    "Dinner": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Souper"
+          }
+        }
+      }
+    },
+    "Done. It's marked as taken.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "C'est fait. La dose est marquée comme prise."
+          }
+        }
+      }
+    },
+    "Dose": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dose"
+          }
+        }
+      }
+    },
+    "Dose %lld": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dose %lld"
+          }
+        }
+      }
+    },
+    "Dose times": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heures des doses"
+          }
+        }
+      }
+    },
+    "Dose, for example 1 tablet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dose, par exemple 1 comprimé"
+          }
+        }
+      }
+    },
+    "DoseWise couldn't open its data": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise n'a pas pu ouvrir ses données"
+          }
+        }
+      }
+    },
+    "DoseWise couldn't open your medications.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise n'a pas pu ouvrir vos médicaments."
+          }
+        }
+      }
+    },
+    "DoseWise is not medical advice. It never suggests or changes a dose, and its duplicate-ingredient warning only covers a short list of common products.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise ne donne pas de conseils médicaux. Il ne suggère ni ne modifie jamais une dose, et son avertissement d'ingrédient en double ne couvre qu'une courte liste de produits courants."
+          }
+        }
+      }
+    },
+    "DoseWise is not medical advice. It never suggests or changes a dose. Always follow your pharmacist's label, and ask your pharmacist if you are unsure.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise ne donne pas de conseils médicaux. Il ne suggère ni ne modifie jamais une dose. Suivez toujours l'étiquette de votre pharmacien et demandez-lui conseil en cas de doute."
+          }
+        }
+      }
+    },
+    "DoseWise needs the camera to scan labels. You can allow it in Settings.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise a besoin de l'appareil photo pour numériser les étiquettes. Vous pouvez l'autoriser dans Réglages."
+          }
+        }
+      }
+    },
+    "DoseWise then compares every value with the label text. Anything it can't find, any number that isn't on the label, and any line that was hard to read is highlighted. You check each highlighted field, and nothing is saved until you confirm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise compare ensuite chaque valeur avec le texte de l'étiquette. Tout ce qu'il ne trouve pas, tout nombre absent de l'étiquette et toute ligne difficile à lire est mis en surbrillance. Vous vérifiez chaque champ en surbrillance, et rien n'est enregistré avant votre confirmation."
+          }
+        }
+      }
+    },
+    "DoseWise turns a photo of a pharmacy label into a schedule in three steps. Everything happens on this iPhone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise transforme la photo d'une étiquette de pharmacie en horaire en trois étapes. Tout se passe sur cet iPhone."
+          }
+        }
+      }
+    },
+    "Doses you take or skip will appear here.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les doses que vous prenez ou sautez apparaîtront ici."
+          }
+        }
+      }
+    },
+    "Drug name": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nom du médicament"
+          }
+        }
+      }
+    },
+    "Due": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prévue"
+          }
+        }
+      }
+    },
+    "Duration": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Durée"
+          }
+        }
+      }
+    },
+    "Edit": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier"
+          }
+        }
+      }
+    },
+    "Edit medication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Modifier le médicament"
+          }
+        }
+      }
+    },
+    "Ends": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fin"
+          }
+        }
+      }
+    },
+    "Enter by hand": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrer à la main"
+          }
+        }
+      }
+    },
+    "Enter by hand instead": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrer plutôt à la main"
+          }
+        }
+      }
+    },
+    "Enter the details from your label. The label text is below for reference.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez les renseignements de votre étiquette. Le texte de l'étiquette est ci-dessous pour référence."
+          }
+        }
+      }
+    },
+    "Enter the drug name.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez le nom du médicament."
+          }
+        }
+      }
+    },
+    "Enter the hours between doses.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entrez le nombre d'heures entre les doses."
+          }
+        }
+      }
+    },
+    "Entered by hand": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Entré à la main"
+          }
+        }
+      }
+    },
+    "Every few hours": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Toutes les quelques heures"
+          }
+        }
+      }
+    },
+    "Everything stays on this iPhone. Label photos are deleted as soon as the text is read.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Tout reste sur cet iPhone. Les photos d'étiquettes sont supprimées dès que le texte est lu."
+          }
+        }
+      }
+    },
+    "Filling in the details on this iPhone…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Remplissage des renseignements sur cet iPhone…"
+          }
+        }
+      }
+    },
+    "Food": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nourriture"
+          }
+        }
+      }
+    },
+    "Four times a day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Quatre fois par jour"
+          }
+        }
+      }
+    },
+    "Frequency": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence"
+          }
+        }
+      }
+    },
+    "History": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Historique"
+          }
+        }
+      }
+    },
+    "Hours between doses": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heures entre les doses"
+          }
+        }
+      }
+    },
+    "How often": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Fréquence"
+          }
+        }
+      }
+    },
+    "How this AI works": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Comment fonctionne cette IA"
+          }
+        }
+      }
+    },
+    "I checked this against the label": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J'ai vérifié avec l'étiquette"
+          }
+        }
+      }
+    },
+    "Keep label text with each medication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Conserver le texte de l'étiquette avec chaque médicament"
+          }
+        }
+      }
+    },
+    "Label read. Check each detail before you confirm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étiquette lue. Vérifiez chaque renseignement avant de confirmer."
+          }
+        }
+      }
+    },
+    "Label read. Some fields need checking.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Étiquette lue. Certains champs sont à vérifier."
+          }
+        }
+      }
+    },
+    "Label reading": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture des étiquettes"
+          }
+        }
+      }
+    },
+    "Labels are read automatically on this iPhone.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les étiquettes sont lues automatiquement sur cet iPhone."
+          }
+        }
+      }
+    },
+    "Last 30 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "30 derniers jours"
+          }
+        }
+      }
+    },
+    "Last 7 days": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "7 derniers jours"
+          }
+        }
+      }
+    },
+    "Lay the label flat, use good light, and fill the frame with the label.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Posez l'étiquette à plat, utilisez un bon éclairage et remplissez le cadre avec l'étiquette."
+          }
+        }
+      }
+    },
+    "Limits": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Limites"
+          }
+        }
+      }
+    },
+    "Lunch": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dîner"
+          }
+        }
+      }
+    },
+    "Mark %@ as taken?": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer %@ comme prise?"
+          }
+        }
+      }
+    },
+    "Mark as missed after %lld minutes": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer comme manquée après %lld minutes"
+          }
+        }
+      }
+    },
+    "Mark dose as taken": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Marquer la dose comme prise"
+          }
+        }
+      }
+    },
+    "Mark dose taken": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Dose prise"
+          }
+        }
+      }
+    },
+    "Meal times": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Heures des repas"
+          }
+        }
+      }
+    },
+    "Medication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médicament"
+          }
+        }
+      }
+    },
+    "Medications": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Médicaments"
+          }
+        }
+      }
+    },
+    "Missed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Manquée"
+          }
+        }
+      }
+    },
+    "Missed doses": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doses manquées"
+          }
+        }
+      }
+    },
+    "Needs checking": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier"
+          }
+        }
+      }
+    },
+    "Needs checking. %@": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À vérifier. %@"
+          }
+        }
+      }
+    },
+    "New medications use these times. Existing ones keep their own times.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les nouveaux médicaments utilisent ces heures. Les médicaments existants gardent les leurs."
+          }
+        }
+      }
+    },
+    "Next dose": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prochaine dose"
+          }
+        }
+      }
+    },
+    "No doses due yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune dose prévue pour l'instant"
+          }
+        }
+      }
+    },
+    "No doses scheduled today.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune dose prévue aujourd'hui."
+          }
+        }
+      }
+    },
+    "No history yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun historique"
+          }
+        }
+      }
+    },
+    "No instruction": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune consigne"
+          }
+        }
+      }
+    },
+    "No medications yet": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun médicament"
+          }
+        }
+      }
+    },
+    "No text was found. Hold the phone steady, use good light, and fill the frame with the label.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucun texte trouvé. Tenez le téléphone immobile, utilisez un bon éclairage et remplissez le cadre avec l'étiquette."
+          }
+        }
+      }
+    },
+    "Not found on the label — please check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Absent de l'étiquette — veuillez vérifier"
+          }
+        }
+      }
+    },
+    "Not found — please fill this in": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Introuvable — veuillez le remplir"
+          }
+        }
+      }
+    },
+    "Not stated": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Non indiqué"
+          }
+        }
+      }
+    },
+    "Number of days (leave empty if ongoing)": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Nombre de jours (laisser vide si continu)"
+          }
+        }
+      }
+    },
+    "OK": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "OK"
+          }
+        }
+      }
+    },
+    "On an empty stomach": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À jeun"
+          }
+        }
+      }
+    },
+    "Once a day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois par jour"
+          }
+        }
+      }
+    },
+    "Once a week": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une fois par semaine"
+          }
+        }
+      }
+    },
+    "One warning per line": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Une mise en garde par ligne"
+          }
+        }
+      }
+    },
+    "Only partly matches the label — please check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Correspond en partie seulement à l'étiquette — veuillez vérifier"
+          }
+        }
+      }
+    },
+    "Only the details you confirm, your dose history and, if you choose, the label text. Nothing is sent anywhere: DoseWise has no accounts and makes no network connections.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Seulement les renseignements que vous confirmez, votre historique de doses et, si vous le voulez, le texte de l'étiquette. Rien n'est envoyé : DoseWise n'a pas de compte et ne fait aucune connexion réseau."
+          }
+        }
+      }
+    },
+    "Open Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ouvrir Réglages"
+          }
+        }
+      }
+    },
+    "Privacy": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Confidentialité"
+          }
+        }
+      }
+    },
+    "Read from the label on this iPhone and confirmed by you": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lu sur l'étiquette par cet iPhone et confirmé par vous"
+          }
+        }
+      }
+    },
+    "Reading was cancelled.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "La lecture a été annulée."
+          }
+        }
+      }
+    },
+    "Reading your label on this iPhone…": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Lecture de votre étiquette sur cet iPhone…"
+          }
+        }
+      }
+    },
+    "Records that you took %@ now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre que vous avez pris %@ maintenant"
+          }
+        }
+      }
+    },
+    "Records the dose that is due now as taken, after you confirm.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistre la dose prévue maintenant comme prise, après votre confirmation."
+          }
+        }
+      }
+    },
+    "Reminders are off. Allow notifications for DoseWise to be reminded of each dose.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les rappels sont désactivés. Autorisez les notifications de DoseWise pour recevoir un rappel à chaque dose."
+          }
+        }
+      }
+    },
+    "Restart your iPhone and try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Redémarrez votre iPhone et réessayez."
+          }
+        }
+      }
+    },
+    "Review": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vérification"
+          }
+        }
+      }
+    },
+    "Same active ingredient": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Même ingrédient actif"
+          }
+        }
+      }
+    },
+    "Save": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Enregistrer"
+          }
+        }
+      }
+    },
+    "Scan a label": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numériser une étiquette"
+          }
+        }
+      }
+    },
+    "Scan a pharmacy label or enter a medication by hand.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numérisez une étiquette de pharmacie ou entrez un médicament à la main."
+          }
+        }
+      }
+    },
+    "Scan with the camera": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Numériser avec l'appareil photo"
+          }
+        }
+      }
+    },
+    "Settings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réglages"
+          }
+        }
+      }
+    },
+    "Show label text": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Afficher le texte de l'étiquette"
+          }
+        }
+      }
+    },
+    "Skip": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sauter"
+          }
+        }
+      }
+    },
+    "Skipped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Sautée"
+          }
+        }
+      }
+    },
+    "So far": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à présent"
+          }
+        }
+      }
+    },
+    "Something went wrong": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un problème est survenu"
+          }
+        }
+      }
+    },
+    "Something went wrong reading the label.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Un problème est survenu pendant la lecture de l'étiquette."
+          }
+        }
+      }
+    },
+    "Start taking again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Reprendre"
+          }
+        }
+      }
+    },
+    "Started": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Début"
+          }
+        }
+      }
+    },
+    "Stop taking": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêter"
+          }
+        }
+      }
+    },
+    "Stopped": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Arrêtés"
+          }
+        }
+      }
+    },
+    "Strength": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentration"
+          }
+        }
+      }
+    },
+    "Strength, for example 500 mg": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Concentration, par exemple 500 mg"
+          }
+        }
+      }
+    },
+    "Take as needed": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À prendre au besoin"
+          }
+        }
+      }
+    },
+    "Taken": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Prise"
+          }
+        }
+      }
+    },
+    "Taken %@ of due doses": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%@ des doses prévues ont été prises"
+          }
+        }
+      }
+    },
+    "Taking now": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "En cours"
+          }
+        }
+      }
+    },
+    "Tells you which medication to take next, and when.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Indique quel médicament prendre ensuite, et quand."
+          }
+        }
+      }
+    },
+    "The camera can misread small print, for example a 5 as a 6. The model can make mistakes. Always compare with your label. If automatic reading isn't available on this iPhone, you can enter the details yourself.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'appareil photo peut mal lire les petits caractères, par exemple un 5 pour un 6. Le modèle peut se tromper. Comparez toujours avec votre étiquette. Si la lecture automatique n'est pas disponible sur cet iPhone, vous pouvez entrer les renseignements vous-même."
+          }
+        }
+      }
+    },
+    "The label couldn't be read. Please try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette n'a pas pu être lue. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "The label was hard to read here — please check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette était difficile à lire ici — veuillez vérifier"
+          }
+        }
+      }
+    },
+    "The reading model is still downloading. Try again later, or enter the details yourself.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Le modèle de lecture est encore en téléchargement. Réessayez plus tard ou entrez les renseignements vous-même."
+          }
+        }
+      }
+    },
+    "There was too much text. Photograph only the prescription section.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Il y avait trop de texte. Photographiez seulement la partie de l'ordonnance."
+          }
+        }
+      }
+    },
+    "There's no dose due right now.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aucune dose n'est prévue pour le moment."
+          }
+        }
+      }
+    },
+    "This iPhone can't read labels automatically. You can enter the details yourself.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cet iPhone ne peut pas lire les étiquettes automatiquement. Vous pouvez entrer les renseignements vous-même."
+          }
+        }
+      }
+    },
+    "This label couldn't be processed automatically.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette étiquette n'a pas pu être traitée automatiquement."
+          }
+        }
+      }
+    },
+    "This language isn't supported for automatic reading.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette langue n'est pas prise en charge pour la lecture automatique."
+          }
+        }
+      }
+    },
+    "This photo couldn't be opened. Try another photo.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette photo n'a pas pu être ouverte. Essayez une autre photo."
+          }
+        }
+      }
+    },
+    "This value looks unusual — please check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Cette valeur semble inhabituelle — veuillez vérifier"
+          }
+        }
+      }
+    },
+    "Three times a day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trois fois par jour"
+          }
+        }
+      }
+    },
+    "Times are set from your meal times. You can change them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les heures sont réglées selon vos heures de repas. Vous pouvez les modifier."
+          }
+        }
+      }
+    },
+    "Today": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Aujourd'hui"
+          }
+        }
+      }
+    },
+    "Today's doses": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Doses d'aujourd'hui"
+          }
+        }
+      }
+    },
+    "Too little text was found. Fill the frame with the label and try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Trop peu de texte a été trouvé. Remplissez le cadre avec l'étiquette et réessayez."
+          }
+        }
+      }
+    },
+    "Took a dose": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J'ai pris une dose"
+          }
+        }
+      }
+    },
+    "Try again": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Réessayer"
+          }
+        }
+      }
+    },
+    "Try another photo": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Essayer une autre photo"
+          }
+        }
+      }
+    },
+    "Turn on Apple Intelligence in Settings to read labels automatically.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Activez Apple Intelligence dans Réglages pour lire les étiquettes automatiquement."
+          }
+        }
+      }
+    },
+    "Twice a day": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Deux fois par jour"
+          }
+        }
+      }
+    },
+    "Undo": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Annuler"
+          }
+        }
+      }
+    },
+    "Until you stop it": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Jusqu'à ce que vous l'arrêtiez"
+          }
+        }
+      }
+    },
+    "Warnings": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Mises en garde"
+          }
+        }
+      }
+    },
+    "What is stored": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Ce qui est conservé"
+          }
+        }
+      }
+    },
+    "With food": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Avec de la nourriture"
+          }
+        }
+      }
+    },
+    "You have no upcoming doses.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous n'avez aucune dose à venir."
+          }
+        }
+      }
+    },
+    "Your change couldn't be saved. Please try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre modification n'a pas pu être enregistrée. Veuillez réessayer."
+          }
+        }
+      }
+    },
+    "Your medications couldn't be loaded.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vos médicaments n'ont pas pu être chargés."
+          }
+        }
+      }
+    },
+    "Your next dose is %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Votre prochaine dose : %@."
+          }
+        }
+      }
+    },
+    "your medication": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "votre médicament"
+          }
+        }
+      }
+    }
+  },
+  "version": "1.0"
+}

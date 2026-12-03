@@ -1,0 +1,26 @@
+{
+  "sourceLanguage" : "en",
+  "strings" : {
+    "What's my next dose in ${applicationName}?" : {
+      "localizations" : {
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Quelle est ma prochaine dose dans ${applicationName}?" } }
+      }
+    },
+    "Next dose in ${applicationName}" : {
+      "localizations" : {
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Prochaine dose dans ${applicationName}" } }
+      }
+    },
+    "Mark my dose as taken in ${applicationName}" : {
+      "localizations" : {
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "Marquer ma dose comme prise dans ${applicationName}" } }
+      }
+    },
+    "I took my medication in ${applicationName}" : {
+      "localizations" : {
+        "fr" : { "stringUnit" : { "state" : "translated", "value" : "J'ai pris mon médicament dans ${applicationName}" } }
+      }
+    }
+  },
+  "version" : "1.0"
+}
