@@ -79,3 +79,13 @@ private func score(_ extracted: MedicationDraft) -> LabelScore {
   #expect(table.contains("| Invented numbers flagged | 1 / 1 |"))
   #expect(table.contains("| Accuracy: strength | 0 % |"))
 }
+
+@Test(arguments: [
+  ([Double](), "| OCR | n/a |"),
+  ([1.24], "| OCR | median 1.2 s, max 1.2 s |"),
+  ([3.0, 1.0, 2.0], "| OCR | median 2.0 s, max 3.0 s |"),
+  ([1.0, 2.0, 4.0, 9.96], "| OCR | median 3.0 s, max 10.0 s |"),
+])
+func timingRowReportsMedianAndMax(seconds: [Double], expected: String) {
+  #expect(Evaluation.timingRow("OCR", seconds: seconds) == expected)
+}

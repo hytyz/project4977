@@ -81,6 +81,21 @@ public enum Evaluation {
       .joined(separator: "\n")
   }
 
+  public static func timingRow(_ name: String, seconds: [Double]) -> String {
+    guard !seconds.isEmpty else { return "| \(name) | n/a |" }
+    let sorted = seconds.sorted()
+    let median =
+      sorted.count.isMultiple(of: 2)
+      ? (sorted[sorted.count / 2 - 1] + sorted[sorted.count / 2]) / 2
+      : sorted[sorted.count / 2]
+    return "| \(name) | median \(oneDecimal(median)) s, max \(oneDecimal(sorted.last ?? 0)) s |"
+  }
+
+  private static func oneDecimal(_ value: Double) -> String {
+    let tenths = Int((value * 10).rounded())
+    return "\(tenths / 10).\(tenths % 10)"
+  }
+
   static func matches(_ field: Field, _ expected: MedicationDraft, _ actual: MedicationDraft)
     -> Bool
   {
