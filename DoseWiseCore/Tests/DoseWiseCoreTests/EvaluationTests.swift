@@ -1,4 +1,5 @@
 import DoseWiseCore
+import Foundation
 import Testing
 
 private let lines = [
@@ -88,4 +89,16 @@ private func score(_ extracted: MedicationDraft) -> LabelScore {
 ])
 func timingRowReportsMedianAndMax(seconds: [Double], expected: String) {
   #expect(Evaluation.timingRow("OCR", seconds: seconds) == expected)
+}
+
+@Test func testLabelSpecDraftsDecode() throws {
+  let json = """
+    {"drugName": "Ibuprofen", "activeIngredients": ["ibuprofen"], "strength": "400 mg",
+     "doseAmount": "1 tablet", "frequency": "everyFewHours", "intervalHours": 8,
+     "mealTiming": "withFood", "durationDays": null, "warnings": []}
+    """
+  let draft = try JSONDecoder().decode(MedicationDraft.self, from: Data(json.utf8))
+  #expect(draft.frequency == .everyFewHours)
+  #expect(draft.intervalHours == 8)
+  #expect(draft.durationDays == nil)
 }

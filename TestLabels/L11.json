@@ -1,0 +1,28 @@
+{
+  "image": "L11.jpg",
+  "variation": "French, three times daily, duration, comma decimal",
+  "printedText": [
+    "ÉTIQUETTE FICTIVE - PAS UNE ORDONNANCE",
+    "PHARMACIE DU HAVRE",
+    "Rx 000456   Dre B. Exemple",
+    "EXEMPLE, JEAN",
+    "AMOXICILLINE 250 mg/5 ml SUSPENSION",
+    "Prendre 7,5 ml trois fois par jour pendant 7 jours",
+    "Bien agiter avant l'emploi"
+  ],
+  "expected": {
+    "drugName": "Amoxicilline",
+    "activeIngredients": [
+      "amoxicilline"
+    ],
+    "strength": "250 mg/5 ml",
+    "doseAmount": "7,5 ml",
+    "frequency": "threeTimesDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": 7,
+    "warnings": [
+      "Bien agiter avant l'emploi"
+    ]
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "image": "L16.jpg",
+  "variation": "Full information leaflet page over 3,000 characters (expect 'too much text')",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "Photograph a full page of dense text about one medication, at least 3,000 characters."
+  ],
+  "expected": {
+    "drugName": "",
+    "activeIngredients": [],
+    "strength": null,
+    "doseAmount": null,
+    "frequency": "notStated",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": null,
+    "warnings": []
+  }
+}

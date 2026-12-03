@@ -1,0 +1,25 @@
+{
+  "image": "L09.jpg",
+  "variation": "French, once daily at bedtime, accents",
+  "printedText": [
+    "ÉTIQUETTE FICTIVE - PAS UNE ORDONNANCE",
+    "PHARMACIE DU HAVRE",
+    "Rx 000456   Dre B. Exemple",
+    "EXEMPLE, JEAN",
+    "ACÉTAMINOPHÈNE 325 mg COMPRIMÉS",
+    "Prendre 2 comprimés une fois par jour au coucher"
+  ],
+  "expected": {
+    "drugName": "Acétaminophène",
+    "activeIngredients": [
+      "acétaminophène"
+    ],
+    "strength": "325 mg",
+    "doseAmount": "2 comprimés",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": null,
+    "warnings": []
+  }
+}

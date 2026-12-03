@@ -1,0 +1,28 @@
+{
+  "image": "L06.jpg",
+  "variation": "English, as needed, maximum dose warning",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "ACETAMINOPHEN 500mg TABLETS",
+    "Take 1 to 2 tablets as needed for pain",
+    "Do not take more than 8 tablets in 24 hours"
+  ],
+  "expected": {
+    "drugName": "Acetaminophen",
+    "activeIngredients": [
+      "acetaminophen"
+    ],
+    "strength": "500 mg",
+    "doseAmount": "1 to 2 tablets",
+    "frequency": "asNeeded",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": null,
+    "warnings": [
+      "Do not take more than 8 tablets in 24 hours"
+    ]
+  }
+}

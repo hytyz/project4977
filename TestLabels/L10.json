@@ -1,0 +1,25 @@
+{
+  "image": "L10.jpg",
+  "variation": "French, twice daily with food",
+  "printedText": [
+    "ÉTIQUETTE FICTIVE - PAS UNE ORDONNANCE",
+    "PHARMACIE DU HAVRE",
+    "Rx 000456   Dre B. Exemple",
+    "EXEMPLE, JEAN",
+    "METFORMINE 850 mg COMPRIMÉS",
+    "Prendre 1 comprimé deux fois par jour avec de la nourriture"
+  ],
+  "expected": {
+    "drugName": "Metformine",
+    "activeIngredients": [
+      "metformine"
+    ],
+    "strength": "850 mg",
+    "doseAmount": "1 comprimé",
+    "frequency": "twiceDaily",
+    "intervalHours": null,
+    "mealTiming": "withFood",
+    "durationDays": null,
+    "warnings": []
+  }
+}

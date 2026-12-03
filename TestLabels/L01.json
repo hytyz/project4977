@@ -1,0 +1,26 @@
+{
+  "image": "L01.jpg",
+  "variation": "English, once daily, flat printed label, good light",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "ATORVASTATIN 20mg TABLETS",
+    "Take 1 tablet once daily",
+    "Qty: 30"
+  ],
+  "expected": {
+    "drugName": "Atorvastatin",
+    "activeIngredients": [
+      "atorvastatin"
+    ],
+    "strength": "20 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": null,
+    "warnings": []
+  }
+}

@@ -1,0 +1,25 @@
+{
+  "image": "L04.jpg",
+  "variation": "English, four times daily, duration",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "CEPHALEXIN 250mg CAPSULES",
+    "Take 1 capsule four times a day for 7 days"
+  ],
+  "expected": {
+    "drugName": "Cephalexin",
+    "activeIngredients": [
+      "cephalexin"
+    ],
+    "strength": "250 mg",
+    "doseAmount": "1 capsule",
+    "frequency": "fourTimesDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": 7,
+    "warnings": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "image": "L03.jpg",
+  "variation": "English, three times daily, duration",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "AMOXICILLIN 500mg CAPSULES",
+    "Take 1 capsule three times daily for 10 days",
+    "Finish all of this medication"
+  ],
+  "expected": {
+    "drugName": "Amoxicillin",
+    "activeIngredients": [
+      "amoxicillin"
+    ],
+    "strength": "500 mg",
+    "doseAmount": "1 capsule",
+    "frequency": "threeTimesDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": 10,
+    "warnings": [
+      "Finish all of this medication"
+    ]
+  }
+}

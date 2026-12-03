@@ -1,0 +1,25 @@
+{
+  "image": "L12.jpg",
+  "variation": "English, label wrapped on a curved bottle",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "LISINOPRIL 10mg TABLETS",
+    "Take 1 tablet once daily in the morning"
+  ],
+  "expected": {
+    "drugName": "Lisinopril",
+    "activeIngredients": [
+      "lisinopril"
+    ],
+    "strength": "10 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "noInstruction",
+    "durationDays": null,
+    "warnings": []
+  }
+}

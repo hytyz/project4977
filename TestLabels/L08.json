@@ -1,0 +1,25 @@
+{
+  "image": "L08.jpg",
+  "variation": "English, before food",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "OMEPRAZOLE 20mg CAPSULES",
+    "Take 1 capsule once daily before breakfast"
+  ],
+  "expected": {
+    "drugName": "Omeprazole",
+    "activeIngredients": [
+      "omeprazole"
+    ],
+    "strength": "20 mg",
+    "doseAmount": "1 capsule",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "beforeFood",
+    "durationDays": null,
+    "warnings": []
+  }
+}

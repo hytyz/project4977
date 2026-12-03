@@ -1,0 +1,28 @@
+{
+  "image": "L02.jpg",
+  "variation": "English, twice daily with food, one warning",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "METFORMIN 500mg TABLETS",
+    "Take 1 tablet twice daily with food",
+    "May cause upset stomach"
+  ],
+  "expected": {
+    "drugName": "Metformin",
+    "activeIngredients": [
+      "metformin"
+    ],
+    "strength": "500 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "twiceDaily",
+    "intervalHours": null,
+    "mealTiming": "withFood",
+    "durationDays": null,
+    "warnings": [
+      "May cause upset stomach"
+    ]
+  }
+}

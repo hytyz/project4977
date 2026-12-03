@@ -1,0 +1,28 @@
+{
+  "image": "L07.jpg",
+  "variation": "English, weekly, empty stomach",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "ALENDRONATE 70mg TABLETS",
+    "Take 1 tablet once a week on an empty stomach",
+    "Stay upright for 30 minutes"
+  ],
+  "expected": {
+    "drugName": "Alendronate",
+    "activeIngredients": [
+      "alendronate"
+    ],
+    "strength": "70 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "weekly",
+    "intervalHours": null,
+    "mealTiming": "onEmptyStomach",
+    "durationDays": null,
+    "warnings": [
+      "Stay upright for 30 minutes"
+    ]
+  }
+}

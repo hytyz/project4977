@@ -1,0 +1,25 @@
+{
+  "image": "L13.jpg",
+  "variation": "English, dim light photo",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "SERTRALINE 50mg TABLETS",
+    "Take 1 tablet once daily with food"
+  ],
+  "expected": {
+    "drugName": "Sertraline",
+    "activeIngredients": [
+      "sertraline"
+    ],
+    "strength": "50 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "withFood",
+    "durationDays": null,
+    "warnings": []
+  }
+}

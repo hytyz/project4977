@@ -1,0 +1,25 @@
+{
+  "image": "L14.jpg",
+  "variation": "English, slightly blurred photo (expect low-confidence flags)",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "LEVOTHYROXINE 100mcg TABLETS",
+    "Take 1 tablet once daily on an empty stomach"
+  ],
+  "expected": {
+    "drugName": "Levothyroxine",
+    "activeIngredients": [
+      "levothyroxine"
+    ],
+    "strength": "100 mcg",
+    "doseAmount": "1 tablet",
+    "frequency": "onceDaily",
+    "intervalHours": null,
+    "mealTiming": "onEmptyStomach",
+    "durationDays": null,
+    "warnings": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "image": "L05.jpg",
+  "variation": "English, every N hours with food",
+  "printedText": [
+    "MOCK LABEL - NOT A PRESCRIPTION",
+    "HARBOURVIEW PHARMACY",
+    "Rx 000123   Dr. A. Example",
+    "SAMPLE, JANE",
+    "IBUPROFEN 400mg TABLETS",
+    "Take 1 tablet every 8 hours with food",
+    "Do not take with other pain relievers"
+  ],
+  "expected": {
+    "drugName": "Ibuprofen",
+    "activeIngredients": [
+      "ibuprofen"
+    ],
+    "strength": "400 mg",
+    "doseAmount": "1 tablet",
+    "frequency": "everyFewHours",
+    "intervalHours": 8,
+    "mealTiming": "withFood",
+    "durationDays": null,
+    "warnings": [
+      "Do not take with other pain relievers"
+    ]
+  }
+}
