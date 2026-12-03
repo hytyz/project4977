@@ -102,11 +102,21 @@ func everyFewHoursNeverSchedulesDosesCloserThanTheInterval(hours: Int) {
       .isEmpty)
 }
 
-@Test(arguments: [(10, date(11)), (nil, nil)] as [(Int?, Date?)])
-func endDateCountsWholeDays(days: Int?, expected: Date?) {
+@Test(arguments: [(10, date(11, 15)), (nil, nil)] as [(Int?, Date?)])
+func endDateKeepsTheStartTime(days: Int?, expected: Date?) {
   #expect(
     ScheduleBuilder.endDate(start: date(1, 15), durationDays: days, calendar: vancouver)
       == expected)
+}
+
+@Test(arguments: [7, 10, 20])
+func courseGivesEveryDoseWhateverTimeItStarts(startHour: Int) {
+  let start = date(1, startHour)
+  let end = ScheduleBuilder.endDate(start: start, durationDays: 10, calendar: vancouver)
+  let doses = ScheduleBuilder.occurrences(
+    of: ScheduleBuilder.defaultTimes(frequency: .threeTimesDaily, mealTiming: .noInstruction),
+    from: start, until: end ?? start, calendar: vancouver)
+  #expect(doses.count == 30)
 }
 
 @Test func newOccurrencesSkipsKnownDates() {

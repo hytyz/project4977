@@ -138,9 +138,7 @@ public enum ScheduleBuilder {
   }
 
   public static func endDate(start: Date, durationDays: Int?, calendar: Calendar) -> Date? {
-    durationDays.flatMap {
-      calendar.date(byAdding: .day, value: $0, to: calendar.startOfDay(for: start))
-    }
+    durationDays.flatMap { calendar.date(byAdding: .day, value: $0, to: start) }
   }
 
   public static func newOccurrences(wanted: [Date], existing: [Date]) -> [Date] {

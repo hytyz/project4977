@@ -46,6 +46,7 @@ struct MappingTests {
       draft, schedule: DoseSchedule(times: [TimeOfDay(hour: 9)], weekday: nil), calendar: calendar)
     #expect(medication.draft == draft)
     #expect(
-      medication.endDate == calendar.date(from: DateComponents(year: 2026, month: 12, day: 11)))
+      medication.endDate
+        == calendar.date(from: DateComponents(year: 2026, month: 12, day: 11, hour: 9)))
   }
 }
