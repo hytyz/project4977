@@ -12,6 +12,10 @@ struct MedicationDetailView: View {
 
   var body: some View {
     List {
+      Section {
+        NavigationLink("History") { HistoryView(medication: medication) }
+          .frame(minHeight: 44)
+      }
       Section("Dose") {
         LabeledContent("Strength", value: medication.strength ?? "—")
         LabeledContent("Dose", value: medication.doseAmount ?? "—")

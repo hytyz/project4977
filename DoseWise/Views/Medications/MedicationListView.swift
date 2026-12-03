@@ -34,6 +34,9 @@ struct MedicationListView: View {
     .navigationTitle("Medications")
     .navigationDestination(for: Medication.self) { MedicationDetailView(medication: $0) }
     .toolbar {
+      ToolbarItem(placement: .topBarLeading) {
+        NavigationLink("History") { HistoryView() }
+      }
       ToolbarItem(placement: .primaryAction) {
         Menu("Add", systemImage: "plus") {
           Button("Scan a label", systemImage: "doc.viewfinder") { isScanning = true }
