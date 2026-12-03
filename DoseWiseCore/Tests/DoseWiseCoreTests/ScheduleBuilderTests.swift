@@ -40,6 +40,8 @@ func defaultTimes(frequency: DoseFrequency, meal: MealTiming, expected: [TimeOfD
   (4, t(6), [t(6), t(10), t(14), t(18), t(22)]),
   (24, nil, [t(8)]),
   (0, nil, []),
+  (36, nil, []),
+  (48, nil, []),
 ])
 func everyFewHoursRunsWhileAwake(hours: Int, first: TimeOfDay?, expected: [TimeOfDay]) {
   let times = ScheduleBuilder.defaultTimes(

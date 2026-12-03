@@ -125,6 +125,11 @@ extension ReviewBlocker {
     case .drugNameEmpty: String(localized: "Enter the drug name.")
     case .frequencyNotStated: String(localized: "Choose how often to take it.")
     case .intervalMissing: String(localized: "Enter the hours between doses.")
+    case .intervalTooLong:
+      String(
+        localized:
+          "DoseWise can only remind you daily or weekly. For doses less often than once a day, choose \"As needed\" and ask your pharmacist."
+      )
     }
   }
 }

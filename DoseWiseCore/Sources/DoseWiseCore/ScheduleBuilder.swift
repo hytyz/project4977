@@ -80,6 +80,7 @@ public struct DoseSchedule: Sendable, Equatable, Codable {
 
 public enum ScheduleBuilder {
   public static let mealOffsetMinutes = 30
+  public static let longestDailyIntervalHours = 24
 
   public static func defaultTimes(
     frequency: DoseFrequency,
@@ -103,7 +104,9 @@ public enum ScheduleBuilder {
     case .weekly:
       return shift([firstDose ?? anchors.breakfast])
     case .everyFewHours:
-      guard let intervalHours, intervalHours > 0 else { return [] }
+      guard let intervalHours, (1...longestDailyIntervalHours).contains(intervalHours) else {
+        return []
+      }
       let start = firstDose ?? anchors.breakfast
       return stride(from: start.minutes, through: anchors.bedtime.minutes, by: intervalHours * 60)
         .map(TimeOfDay.init(minutes:))

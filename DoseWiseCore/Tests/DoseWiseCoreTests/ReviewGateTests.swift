@@ -8,6 +8,10 @@ private let complete = MedicationDraft(
   frequency: .threeTimesDaily
 )
 
+private func everyHours(_ hours: Int) -> MedicationDraft {
+  MedicationDraft(drugName: "A", frequency: .everyFewHours, intervalHours: hours)
+}
+
 @Test func cleanDraftCanBeConfirmed() {
   #expect(ReviewGate.canConfirm(draft: complete, concerns: [:], acknowledged: []))
 }
@@ -29,6 +33,10 @@ private let complete = MedicationDraft(
   (MedicationDraft(drugName: "A", frequency: .notStated), [.frequencyNotStated]),
   (MedicationDraft(drugName: "A", frequency: .everyFewHours), [.intervalMissing]),
   (MedicationDraft(drugName: "A", frequency: .everyFewHours, intervalHours: 6), []),
+  (everyHours(24), []),
+  (everyHours(25), [.intervalTooLong]),
+  (everyHours(48), [.intervalTooLong]),
+  (MedicationDraft(drugName: "A", frequency: .onceDaily, intervalHours: 48), []),
   (MedicationDraft(drugName: "A", frequency: .asNeeded), []),
 ])
 func requiredValuesBlockEvenWhenAcknowledged(draft: MedicationDraft, expected: [ReviewBlocker]) {

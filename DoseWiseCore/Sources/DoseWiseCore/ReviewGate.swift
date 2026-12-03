@@ -23,6 +23,7 @@ public enum ReviewBlocker: Sendable, Hashable {
   case drugNameEmpty
   case frequencyNotStated
   case intervalMissing
+  case intervalTooLong
 }
 
 public enum ReviewGate {
@@ -38,6 +39,9 @@ public enum ReviewGate {
       LabelNormalizer.normalize(draft.drugName).isEmpty ? .drugNameEmpty : nil,
       draft.frequency == .notStated ? .frequencyNotStated : nil,
       draft.frequency == .everyFewHours && draft.intervalHours == nil ? .intervalMissing : nil,
+      draft.frequency == .everyFewHours
+        && (draft.intervalHours ?? 0) > ScheduleBuilder.longestDailyIntervalHours
+        ? .intervalTooLong : nil,
     ]
     return required.compactMap { $0 } + unacknowledged
   }

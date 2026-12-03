@@ -411,6 +411,16 @@
         }
       }
     },
+    "DoseWise can only remind you daily or weekly. For doses less often than once a day, choose \"As needed\" and ask your pharmacist.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "DoseWise peut seulement vous rappeler chaque jour ou chaque semaine. Pour des doses moins d'une fois par jour, choisissez « Au besoin » et demandez à votre pharmacien."
+          }
+        }
+      }
+    },
     "DoseWise couldn't open its data": {
       "localizations": {
         "fr": {
