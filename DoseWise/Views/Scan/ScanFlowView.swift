@@ -25,6 +25,15 @@ struct ScanFlowView: View {
         }
       }
       .task { model.prepare() }
+      .onChange(of: model.phase) { _, phase in
+        if case .review(let result, _) = phase {
+          AccessibilityNotification.Announcement(
+            result.concerns.isEmpty
+              ? String(localized: "Label read. Check each detail before you confirm.")
+              : String(localized: "Label read. Some fields need checking.")
+          ).post()
+        }
+      }
       .onDisappear { model.cancel() }
       .fullScreenCover(isPresented: $isScanning) {
         DocumentScannerView { image in
@@ -171,6 +180,5 @@ struct ExtractingView: View {
         }
       }
     }
-    .accessibilityLabel("Reading the label")
   }
 }

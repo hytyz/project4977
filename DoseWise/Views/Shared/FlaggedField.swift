@@ -12,6 +12,12 @@ struct FlaggedField<Content: View>: View {
   var body: some View {
     VStack(alignment: .leading, spacing: 8) {
       content
+        .accessibilityHint(
+          fieldConcerns.isEmpty
+            ? ""
+            : String(
+              localized: "Needs checking. \(fieldConcerns.map(\.message).joined(separator: ". "))")
+        )
       if !fieldConcerns.isEmpty {
         VStack(alignment: .leading, spacing: 6) {
           ForEach(fieldConcerns, id: \.self) { concern in
