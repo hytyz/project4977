@@ -35,18 +35,32 @@ func defaultTimes(frequency: DoseFrequency, meal: MealTiming, expected: [TimeOfD
 }
 
 @Test(arguments: [
-  (8, nil as TimeOfDay?, [t(8), t(16)]),
-  (6, nil, [t(8), t(14), t(20)]),
-  (4, t(6), [t(6), t(10), t(14), t(18), t(22)]),
+  (8, nil as TimeOfDay?, [t(8), t(16), t(0)]),
+  (6, nil, [t(8), t(14), t(20), t(2)]),
+  (4, t(6), [t(6), t(10), t(14), t(18), t(22), t(2)]),
+  (5, nil, [t(8), t(13), t(18), t(23)]),
+  (7, nil, [t(8), t(15), t(22)]),
+  (13, nil, [t(8)]),
   (24, nil, [t(8)]),
   (0, nil, []),
   (36, nil, []),
   (48, nil, []),
 ])
-func everyFewHoursRunsWhileAwake(hours: Int, first: TimeOfDay?, expected: [TimeOfDay]) {
+func everyFewHoursCoversTheWholeDay(hours: Int, first: TimeOfDay?, expected: [TimeOfDay]) {
   let times = ScheduleBuilder.defaultTimes(
     frequency: .everyFewHours, mealTiming: .afterFood, intervalHours: hours, firstDose: first)
   #expect(times == expected)
+}
+
+@Test(arguments: 1...24)
+func everyFewHoursNeverSchedulesDosesCloserThanTheInterval(hours: Int) {
+  let times = ScheduleBuilder.defaultTimes(
+    frequency: .everyFewHours, mealTiming: .noInstruction, intervalHours: hours)
+  let doses = ScheduleBuilder.occurrences(
+    of: times, from: date(1), until: date(4), calendar: vancouver)
+  let gaps = zip(doses, doses.dropFirst()).map { $1.timeIntervalSince($0) }
+  #expect(!doses.isEmpty)
+  #expect(gaps.allSatisfy { $0 >= Double(hours) * 3600 })
 }
 
 @Test func weeklyUsesChosenTimeAndMealShift() {

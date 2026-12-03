@@ -108,8 +108,10 @@ public enum ScheduleBuilder {
         return []
       }
       let start = firstDose ?? anchors.breakfast
-      return stride(from: start.minutes, through: anchors.bedtime.minutes, by: intervalHours * 60)
-        .map(TimeOfDay.init(minutes:))
+      let minutesPerDay = 24 * 60
+      return (0..<(24 / intervalHours)).map { dose in
+        TimeOfDay(minutes: (start.minutes + dose * intervalHours * 60) % minutesPerDay)
+      }
     case .asNeeded, .notStated:
       return []
     }
