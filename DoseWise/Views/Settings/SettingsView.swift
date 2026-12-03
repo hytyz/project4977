@@ -11,6 +11,9 @@ struct SettingsView: View {
         Label(AIStatus.current.message, systemImage: "text.viewfinder")
         NavigationLink("How this AI works") { HowItWorksView() }
           .frame(minHeight: 44)
+        #if DEBUG
+          NavigationLink("Evaluation (debug)") { EvaluationView() }
+        #endif
       }
       Section {
         anchorPicker("Breakfast", \.breakfast)
