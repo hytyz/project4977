@@ -14,6 +14,7 @@ struct ReviewView: View {
   @State private var schedule = DoseSchedule(times: [], weekday: nil)
   @State private var acknowledged: Set<Field> = []
   @State private var error: StoreError?
+  @State private var duplicate: DuplicateNotice?
 
   init(
     result: ExtractionResult,
@@ -78,6 +79,7 @@ struct ReviewView: View {
     .onChange(of: draft.mealTiming) { resetSchedule() }
     .onChange(of: draft.intervalHours) { resetSchedule() }
     .storeErrorAlert($error)
+    .duplicateNoticeAlert($duplicate, onDismiss: onSaved)
   }
 
   private func resetSchedule() {
@@ -87,13 +89,16 @@ struct ReviewView: View {
 
   private func save() {
     do {
-      try MedicationStore(context: context).add(
+      let store = MedicationStore(context: context)
+      let medication = try store.add(
         draft,
         schedule: schedule,
         sourceText: preferences.keepSourceText ? sourceText : nil,
         createdByAI: createdByAI
       )
-      onSaved()
+      duplicate = IngredientCatalog.shared.duplicateNotice(
+        for: medication, among: try store.medications())
+      if duplicate == nil { onSaved() }
     } catch {
       self.error = error
     }

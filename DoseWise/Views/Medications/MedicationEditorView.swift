@@ -16,6 +16,7 @@ struct MedicationEditorView: View {
   @State private var schedule: DoseSchedule
   @State private var acknowledged: Set<Field> = []
   @State private var error: StoreError?
+  @State private var duplicate: DuplicateNotice?
 
   init(mode: Mode) {
     self.mode = mode
@@ -65,6 +66,7 @@ struct MedicationEditorView: View {
     .onChange(of: draft.mealTiming) { resetSchedule() }
     .onChange(of: draft.intervalHours) { resetSchedule() }
     .storeErrorAlert($error)
+    .duplicateNoticeAlert($duplicate) { dismiss() }
   }
 
   private var isAdding: Bool {
@@ -81,16 +83,18 @@ struct MedicationEditorView: View {
     do {
       switch mode {
       case .add(let sourceText):
-        try store.add(
+        let medication = try store.add(
           draft,
           schedule: schedule,
           sourceText: preferences.keepSourceText ? sourceText : nil,
           createdByAI: false
         )
+        duplicate = IngredientCatalog.shared.duplicateNotice(
+          for: medication, among: try store.medications())
       case .edit(let medication):
         try store.update(medication, with: draft, schedule: schedule)
       }
-      dismiss()
+      if duplicate == nil { dismiss() }
     } catch {
       self.error = error
     }
