@@ -49,8 +49,12 @@ struct ReviewView: View {
       Section {
         Text(
           createdByAI
-            ? "Check every detail against your label. Highlighted fields need your attention."
-            : "Enter the details from your label. The label text is below for reference."
+            ? String(
+              localized:
+                "Check every detail against your label. Highlighted fields need your attention.")
+            : String(
+              localized:
+                "Enter the details from your label. The label text is below for reference.")
         )
       }
       LabelTextSection(text: sourceText)

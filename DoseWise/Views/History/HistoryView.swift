@@ -68,7 +68,9 @@ struct HistoryView: View {
           description: Text("Doses you take or skip will appear here."))
       }
     }
-    .navigationTitle(medication.map { "\($0.drugName) history" } ?? String(localized: "History"))
+    .navigationTitle(
+      medication.map { String(localized: "\($0.drugName) history") } ?? String(localized: "History")
+    )
   }
 }
 

@@ -65,7 +65,8 @@ struct MedicationDetailView: View {
       }
       Section {
         Button(
-          medication.isActive ? "Stop taking" : "Start taking again",
+          medication.isActive
+            ? String(localized: "Stop taking") : String(localized: "Start taking again"),
           systemImage: medication.isActive ? "stop.circle" : "play.circle"
         ) {
           perform { (store) throws(StoreError) in

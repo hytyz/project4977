@@ -51,7 +51,9 @@ struct MedicationEditorView: View {
       }
       Section { DisclaimerView() }
     }
-    .navigationTitle(isAdding ? "Add medication" : "Edit medication")
+    .navigationTitle(
+      isAdding ? String(localized: "Add medication") : String(localized: "Edit medication")
+    )
     .navigationBarTitleDisplayMode(.inline)
     .toolbar {
       ToolbarItem(placement: .cancellationAction) {
