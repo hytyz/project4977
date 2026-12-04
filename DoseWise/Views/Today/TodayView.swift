@@ -55,13 +55,15 @@ struct TodayView: View {
           DoseRow(dose: next, now: now, grace: preferences.grace, onRecord: record)
         }
       }
-      Section("Today's doses") {
-        if today.isEmpty {
-          Text("No doses scheduled today.")
-            .foregroundStyle(.secondary)
-        }
-        ForEach(today) { dose in
-          DoseRow(dose: dose, now: now, grace: preferences.grace, onRecord: record)
+      if !medications.isEmpty {
+        Section("Today's doses") {
+          if today.isEmpty {
+            Text("No doses scheduled today.")
+              .foregroundStyle(.secondary)
+          }
+          ForEach(today) { dose in
+            DoseRow(dose: dose, now: now, grace: preferences.grace, onRecord: record)
+          }
         }
       }
       if !asNeeded.isEmpty {
