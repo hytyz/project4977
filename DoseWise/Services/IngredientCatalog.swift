@@ -53,10 +53,14 @@ struct IngredientCatalog: Sendable {
     )
     guard !warnings.isEmpty else { return nil }
     let lines = warnings.map { warning in
-      String(
-        localized:
-          "\(medication.drugName) and \(names[warning.otherMedicationID] ?? warning.otherMedicationName) both contain \(warning.ingredient)."
-      )
+      let other = names[warning.otherMedicationID] ?? warning.otherMedicationName
+      return other.localizedCaseInsensitiveCompare(medication.drugName) == .orderedSame
+        ? String(
+          localized:
+            "You already take another medication called \(other). Both contain \(warning.ingredient)."
+        )
+        : String(
+          localized: "\(medication.drugName) and \(other) both contain \(warning.ingredient).")
     }
     return DuplicateNotice(
       message: (lines + [String(localized: "Ask your pharmacist before taking them together.")])
