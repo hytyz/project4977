@@ -158,4 +158,17 @@
       .navigationTitle("Evaluation")
     }
   }
+
+  extension View {
+    func evaluationOnLaunch() -> some View {
+      task {
+        guard ProcessInfo.processInfo.arguments.contains("-runEvaluation") else { return }
+        let model = EvaluationModel()
+        await model.run()
+        try? model.report.write(
+          to: URL.documentsDirectory.appendingPathComponent("evaluation.md"),
+          atomically: true, encoding: .utf8)
+      }
+    }
+  }
 #endif

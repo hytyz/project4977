@@ -29,6 +29,9 @@ struct RootView: View {
     }
     .onChange(of: preferences.leadMinutes) { syncReminders() }
     .storeErrorAlert($loadError)
+    #if DEBUG
+      .evaluationOnLaunch()
+    #endif
   }
 
   private func refresh() {
