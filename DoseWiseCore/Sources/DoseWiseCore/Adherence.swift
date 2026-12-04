@@ -52,6 +52,10 @@ public enum Adherence {
       ? .missed : record.status
   }
 
+  public static func isUpcoming(_ record: DoseRecord, now: Date) -> Bool {
+    record.status == .pending && record.scheduledAt > now
+  }
+
   public static func summary(
     _ records: [DoseRecord],
     in interval: DateInterval,
