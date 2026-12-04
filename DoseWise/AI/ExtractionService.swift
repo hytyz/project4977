@@ -6,6 +6,7 @@ enum ExtractionError: Error, Equatable {
   case tooMuchText
   case blockedBySafety
   case unsupportedLanguage
+  case modelUnavailable
   case cancelled
   case failed
 
@@ -14,6 +15,7 @@ enum ExtractionError: Error, Equatable {
     case .exceededContextWindowSize: self = .tooMuchText
     case .guardrailViolation: self = .blockedBySafety
     case .unsupportedLanguageOrLocale: self = .unsupportedLanguage
+    case .assetsUnavailable: self = .modelUnavailable
     default: self = .failed
     }
   }
@@ -26,6 +28,8 @@ enum ExtractionError: Error, Equatable {
       String(localized: "This label couldn't be processed automatically.")
     case .unsupportedLanguage:
       String(localized: "This language isn't supported for automatic reading.")
+    case .modelUnavailable:
+      AIStatus.modelNotReady.message
     case .cancelled:
       String(localized: "Reading was cancelled.")
     case .failed:
