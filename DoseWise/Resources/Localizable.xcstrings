@@ -1051,22 +1051,22 @@
         }
       }
     },
-    "Not found on the label — please check": {
+    "Not found on the label. Please check": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Absent de l'étiquette — veuillez vérifier"
+            "value": "Absent de l'étiquette. Veuillez vérifier"
           }
         }
       }
     },
-    "Not found — please fill this in": {
+    "Not found. Please fill this in": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Introuvable — veuillez le remplir"
+            "value": "Introuvable. Veuillez le remplir"
           }
         }
       }
@@ -1141,12 +1141,12 @@
         }
       }
     },
-    "Only partly matches the label — please check": {
+    "Only partly matches the label. Please check": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Correspond en partie seulement à l'étiquette — veuillez vérifier"
+            "value": "Correspond en partie seulement à l'étiquette. Veuillez vérifier"
           }
         }
       }
@@ -1531,12 +1531,12 @@
         }
       }
     },
-    "The label was hard to read here — please check": {
+    "The label was hard to read here. Please check": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "L'étiquette était difficile à lire ici — veuillez vérifier"
+            "value": "L'étiquette était difficile à lire ici. Veuillez vérifier"
           }
         }
       }
@@ -1611,12 +1611,12 @@
         }
       }
     },
-    "This value looks unusual — please check": {
+    "This value looks unusual. Please check": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
-            "value": "Cette valeur semble inhabituelle — veuillez vérifier"
+            "value": "Cette valeur semble inhabituelle. Veuillez vérifier"
           }
         }
       }
