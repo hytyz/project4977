@@ -46,6 +46,34 @@ func requiredValuesBlockEvenWhenAcknowledged(draft: MedicationDraft, expected: [
   )
 }
 
+private func editing(_ change: (inout MedicationDraft) -> Void) -> MedicationDraft {
+  var draft = complete
+  change(&draft)
+  return draft
+}
+
+@Test(arguments: [
+  (Field.drugName, editing { $0.drugName = "Amoxil" }),
+  (.activeIngredients, editing { $0.activeIngredients = ["amoxicillin"] }),
+  (.strength, editing { $0.strength = "750 mg" }),
+  (.doseAmount, editing { $0.doseAmount = nil }),
+  (.frequency, editing { $0.frequency = .twiceDaily }),
+  (.intervalHours, editing { $0.intervalHours = 8 }),
+  (.mealTiming, editing { $0.mealTiming = .withFood }),
+  (.durationDays, editing { $0.durationDays = 10 }),
+  (.warnings, editing { $0.warnings = ["Finish all medication"] }),
+])
+func editingAFieldClearsOnlyItsAcknowledgement(field: Field, edited: MedicationDraft) {
+  #expect(edited.changedFields(from: complete) == [field])
+  let all = Set(Field.allCases)
+  #expect(
+    ReviewGate.acknowledgements(all, keptFrom: complete, to: edited) == all.subtracting([field]))
+}
+
+@Test func unchangedDraftKeepsEveryAcknowledgement() {
+  #expect(ReviewGate.acknowledgements([.strength], keptFrom: complete, to: complete) == [.strength])
+}
+
 @Test func groundedResultKeepsSourceText() {
   let lines = [OCRLine(text: "Amoxicillin 500 mg", confidence: 0.9)]
   let result = ExtractionResult.grounded(complete, against: lines)

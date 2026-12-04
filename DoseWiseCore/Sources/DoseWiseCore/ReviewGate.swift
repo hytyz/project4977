@@ -46,6 +46,14 @@ public enum ReviewGate {
     return required.compactMap { $0 } + unacknowledged
   }
 
+  public static func acknowledgements(
+    _ acknowledged: Set<Field>,
+    keptFrom old: MedicationDraft,
+    to new: MedicationDraft
+  ) -> Set<Field> {
+    acknowledged.subtracting(new.changedFields(from: old))
+  }
+
   public static func canConfirm(
     draft: MedicationDraft,
     concerns: FieldConcerns,

@@ -79,6 +79,9 @@ struct ReviewView: View {
     }
     .navigationTitle("Review")
     .onAppear { if schedule.times.isEmpty { resetSchedule() } }
+    .onChange(of: draft) { old, new in
+      acknowledged = ReviewGate.acknowledgements(acknowledged, keptFrom: old, to: new)
+    }
     .onChange(of: draft.frequency) { resetSchedule() }
     .onChange(of: draft.mealTiming) { resetSchedule() }
     .onChange(of: draft.intervalHours) { resetSchedule() }

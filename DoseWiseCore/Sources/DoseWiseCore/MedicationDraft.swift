@@ -65,6 +65,24 @@ public struct MedicationDraft: Sendable, Equatable, Codable {
     self.durationDays = durationDays
     self.warnings = warnings
   }
+
+  public func changedFields(from other: MedicationDraft) -> Set<Field> {
+    Set(
+      Field.allCases.filter { field in
+        switch field {
+        case .drugName: drugName != other.drugName
+        case .activeIngredients: activeIngredients != other.activeIngredients
+        case .strength: strength != other.strength
+        case .doseAmount: doseAmount != other.doseAmount
+        case .frequency: frequency != other.frequency
+        case .intervalHours: intervalHours != other.intervalHours
+        case .mealTiming: mealTiming != other.mealTiming
+        case .durationDays: durationDays != other.durationDays
+        case .warnings: warnings != other.warnings
+        }
+      }
+    )
+  }
 }
 
 public struct OCRLine: Sendable, Equatable, Codable {
