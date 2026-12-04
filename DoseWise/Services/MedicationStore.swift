@@ -57,6 +57,9 @@ struct MedicationStore {
   }
 
   func delete(_ medication: Medication, now: Date = .now) throws(StoreError) {
+    for dose in medication.doses {
+      context.delete(dose)
+    }
     context.delete(medication)
     try refreshDoses(now: now)
   }
