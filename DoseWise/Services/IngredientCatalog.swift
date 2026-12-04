@@ -17,10 +17,15 @@ struct IngredientCatalog: Sendable {
       let data = try? Data(contentsOf: url),
       let brands = try? JSONDecoder().decode([String: [String]].self, from: data)
     else { return IngredientCatalog(brands: [:]) }
-    return IngredientCatalog(brands: brands)
+    return IngredientCatalog(
+      brands: Dictionary(
+        brands.map { (lemmatized($0.key), $0.value.map(lemmatized)) },
+        uniquingKeysWith: { first, _ in first }
+      )
+    )
   }
 
-  func lemmatized(_ text: String) -> String {
+  static func lemmatized(_ text: String) -> String {
     let tagger = NLTagger(tagSchemes: [.lemma])
     tagger.string = text
     var words: [String] = []
@@ -63,8 +68,8 @@ struct IngredientCatalog: Sendable {
   private func normalized(_ medication: Medication) -> ActiveMedication {
     ActiveMedication(
       id: medication.reference.uuidString,
-      name: lemmatized(medication.drugName),
-      ingredients: medication.activeIngredients.map(lemmatized)
+      name: Self.lemmatized(medication.drugName),
+      ingredients: medication.activeIngredients.map(Self.lemmatized)
     )
   }
 }
