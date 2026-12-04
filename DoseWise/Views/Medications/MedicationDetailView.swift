@@ -11,6 +11,14 @@ struct MedicationDetailView: View {
   @State private var error: StoreError?
 
   var body: some View {
+    if medication.isDeleted || medication.modelContext == nil {
+      Color.clear
+    } else {
+      details
+    }
+  }
+
+  private var details: some View {
     List {
       Section {
         NavigationLink("History") { HistoryView(medication: medication) }
@@ -91,18 +99,22 @@ struct MedicationDetailView: View {
       titleVisibility: .visible
     ) {
       Button("Delete", role: .destructive) {
-        perform { (store) throws(StoreError) in try store.delete(medication) }
-        dismiss()
+        if perform({ (store) throws(StoreError) in try store.delete(medication) }) {
+          dismiss()
+        }
       }
     }
     .storeErrorAlert($error)
   }
 
-  private func perform(_ action: (MedicationStore) throws(StoreError) -> Void) {
+  @discardableResult
+  private func perform(_ action: (MedicationStore) throws(StoreError) -> Void) -> Bool {
     do {
       try action(MedicationStore(context: context))
+      return true
     } catch {
       self.error = error
+      return false
     }
   }
 }
