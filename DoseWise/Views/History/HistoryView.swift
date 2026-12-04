@@ -22,6 +22,23 @@ struct HistoryView: View {
       },
       uniquingKeysWith: { first, _ in first }
     )
+    Group {
+      if records.isEmpty {
+        ContentUnavailableView(
+          "No history yet", systemImage: "clock",
+          description: Text("Doses you take or skip will appear here."))
+      } else {
+        list(records: records, names: names, now: now, calendar: calendar)
+      }
+    }
+    .navigationTitle(
+      medication.map { String(localized: "\($0.drugName) history") } ?? String(localized: "History")
+    )
+  }
+
+  private func list(
+    records: [DoseRecord], names: [String: String], now: Date, calendar: Calendar
+  ) -> some View {
     List {
       Section("Last 7 days") {
         SummaryRow(
@@ -54,6 +71,7 @@ struct HistoryView: View {
               }
               Spacer()
               Label(status.label, systemImage: status.systemImage)
+                .labelStyle(.decorativeIcon)
                 .foregroundStyle(status == .missed ? .orange : .secondary)
             }
             .accessibilityElement(children: .combine)
@@ -61,16 +79,6 @@ struct HistoryView: View {
         }
       }
     }
-    .overlay {
-      if records.isEmpty {
-        ContentUnavailableView(
-          "No history yet", systemImage: "clock",
-          description: Text("Doses you take or skip will appear here."))
-      }
-    }
-    .navigationTitle(
-      medication.map { String(localized: "\($0.drugName) history") } ?? String(localized: "History")
-    )
   }
 }
 
@@ -87,9 +95,11 @@ struct SummaryRow: View {
       }
       ViewThatFits(in: .horizontal) {
         HStack(spacing: 16) { counts }
+          .fixedSize(horizontal: true, vertical: false)
         VStack(alignment: .leading, spacing: 4) { counts }
       }
       .font(.subheadline)
+      .labelStyle(.decorativeIcon)
     }
     .padding(.vertical, 4)
     .accessibilityElement(children: .combine)
