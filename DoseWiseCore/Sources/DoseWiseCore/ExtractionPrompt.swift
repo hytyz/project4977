@@ -15,6 +15,7 @@ public enum ExtractionPrompt {
   }
 
   static func defuse(_ text: String) -> String {
-    text.replacing(/<\s*\/?\s*label\s*>/.ignoresCase(), with: "")
+    let stripped = text.replacing(/<\s*\/?\s*label\s*>/.ignoresCase(), with: "")
+    return stripped == text ? text : defuse(stripped)
   }
 }
