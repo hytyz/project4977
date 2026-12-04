@@ -1541,7 +1541,7 @@
         }
       }
     },
-    "The reading model is still downloading. Try again later, or enter the details yourself.": {
+    "The reading model is still downloading. Try again later or enter the details yourself.": {
       "localizations": {
         "fr": {
           "stringUnit": {

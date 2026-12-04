@@ -30,7 +30,7 @@ enum AIStatus: Equatable, Sendable {
     case .modelNotReady:
       String(
         localized:
-          "The reading model is still downloading. Try again later, or enter the details yourself.")
+          "The reading model is still downloading. Try again later or enter the details yourself.")
     case .unknown:
       String(
         localized:

@@ -1,12 +1,24 @@
 {
-  "image": "L16.jpg",
+  "image": "L16.png",
   "variation": "Full information leaflet page over 3,000 characters (expect 'too much text')",
   "printedText": [
-    "MOCK LABEL - NOT A PRESCRIPTION",
+    "MOCK LEAFLET - NOT A REAL MEDICINE",
     "HARBOURVIEW PHARMACY",
-    "Rx 000123   Dr. A. Example",
-    "SAMPLE, JANE",
-    "Photograph a full page of dense text about one medication, at least 3,000 characters."
+    "EXAMPLOSTATIN 10 mg TABLETS",
+    "Patient information leaflet (sample text for software testing)",
+    "Read all of this leaflet carefully before you start taking this medicine because it contains important information for you. Keep this leaflet. You may need to read it again. If you have any further questions, ask your doctor or pharmacist. This medicine has been prescribed for you only. Do not pass it on to others. It may harm them, even if their signs of illness are the same as yours.",
+    "1. What this medicine is and what it is used for",
+    "Examplostatin belongs to a group of medicines used in this sample leaflet to show how a long page of text looks to a reading app. The leaflet describes an imaginary medicine and none of its contents should be read as medical information. It exists only so that the label reader can be tested with a page that holds far more text than a pharmacy label.",
+    "2. What you need to know before you take this medicine",
+    "Do not take this medicine if you are allergic to the active substance or to any of the other ingredients listed in section 6. Talk to your doctor or pharmacist before taking this medicine if you have ever had problems with your liver or kidneys, if you drink large amounts of alcohol, or if you are taking any other medicines, including medicines obtained without a prescription and herbal remedies. Tell your doctor if you are pregnant, think you may be pregnant or are planning to have a baby.",
+    "3. How to take this medicine",
+    "Always take this medicine exactly as your doctor or pharmacist has told you. Check with your doctor or pharmacist if you are not sure. Swallow the tablets whole with a glass of water. Do not crush or chew them. Try to take your tablets at the same time every day. If you take more tablets than you should, contact your doctor or the nearest hospital emergency department straight away and take this leaflet with you. If you forget to take a tablet, take the next one at the usual time. Do not take a double dose to make up for a forgotten tablet.",
+    "4. Possible side effects",
+    "Like all medicines, this medicine can cause side effects, although not everybody gets them. Stop taking this medicine and see a doctor at once if you notice swelling of the face, lips, tongue or throat, or difficulty breathing. Other side effects described in this sample are headache, feeling sick, stomach pain, tiredness and trouble sleeping. If you get any side effects, talk to your doctor or pharmacist. This includes any possible side effects not listed in this leaflet.",
+    "5. How to store this medicine",
+    "Keep this medicine out of the sight and reach of children. Store below 25 degrees and keep the tablets in the original package to protect them from moisture. Do not use this medicine after the expiry date printed on the carton. Do not throw away any medicines via wastewater or household waste. Ask your pharmacist how to throw away medicines you no longer use.",
+    "6. Contents of the pack and other information",
+    "Each tablet contains 10 mg of the imaginary active substance examplostatin. The other ingredients are lactose, cellulose, magnesium stearate and a white film coating. The tablets are round, white and marked with the letters EX on one side. They are supplied in packs of 30 tablets. This leaflet was written for testing a reading app and was last revised in November 2026."
   ],
   "expected": {
     "drugName": "",

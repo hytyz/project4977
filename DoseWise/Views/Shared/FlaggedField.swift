@@ -53,11 +53,11 @@ struct FlaggedField<Content: View>: View {
 extension Concern {
   var message: String {
     switch self {
-    case .missing: String(localized: "Not found — please fill this in")
-    case .notFoundOnLabel: String(localized: "Not found on the label — please check")
-    case .inconsistent: String(localized: "This value looks unusual — please check")
-    case .lowConfidence: String(localized: "The label was hard to read here — please check")
-    case .approximate: String(localized: "Only partly matches the label — please check")
+    case .missing: String(localized: "Not found. Please fill this in")
+    case .notFoundOnLabel: String(localized: "Not found on the label. Please check")
+    case .inconsistent: String(localized: "This value looks unusual. Please check")
+    case .lowConfidence: String(localized: "The label was hard to read here. Please check")
+    case .approximate: String(localized: "Only partly matches the label. Please check")
     }
   }
 }
