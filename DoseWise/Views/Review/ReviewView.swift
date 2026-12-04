@@ -62,8 +62,8 @@ struct ReviewView: View {
         draft: $draft, schedule: $schedule, concerns: concerns, acknowledged: $acknowledged)
       if !blockers.isEmpty {
         Section("Before you confirm") {
-          ForEach(blockers, id: \.self) { blocker in
-            Label(blocker.message, systemImage: "info.circle")
+          ForEach(ReviewBlocker.messages(blockers), id: \.self) { message in
+            Label(message, systemImage: "info.circle")
           }
         }
       }
