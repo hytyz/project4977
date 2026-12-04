@@ -20,13 +20,13 @@ The app also supports Siri and Shortcuts, English and French, Dynamic Type at al
 
 ## Requirements
 
-- Mac with Apple silicon, macOS 26, Xcode 26
+- Mac with Apple silicon, macOS 26, Xcode 27
 - iOS 26 simulator or device
 - Automatic extraction needs Apple Intelligence: iPhone 15 Pro or later, or the simulator on a Mac with Apple Intelligence on
 
 ## Running
 
-1. Open `DoseWise.xcodeproj` in Xcode 26.
+1. Open `DoseWise.xcodeproj` in Xcode 27.
 2. Pick the **DoseWise** scheme and an iOS 26 simulator, such as iPhone 17 Pro.
 3. Run (⌘R).
 
