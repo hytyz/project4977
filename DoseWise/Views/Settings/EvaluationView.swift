@@ -110,7 +110,8 @@
     }
 
     private static func loadCases() -> [(id: String, testCase: TestLabelCase, url: URL)] {
-      (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "TestLabels") ?? [])
+      ["TestLabels", nil]
+        .flatMap { Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: $0) ?? [] }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
         .compactMap { url in
           guard let data = try? Data(contentsOf: url),
