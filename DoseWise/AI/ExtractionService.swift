@@ -1,5 +1,6 @@
 import DoseWiseCore
 import FoundationModels
+import os
 
 enum ExtractionError: Error, Equatable {
   case tooMuchText
@@ -38,6 +39,7 @@ enum ExtractionError: Error, Equatable {
 
 @MainActor
 final class ExtractionService {
+  private let log = Logger(subsystem: "DoseWise", category: "extraction")
   private var preparedSession: LanguageModelSession?
 
   func prewarm() {
@@ -66,10 +68,12 @@ final class ExtractionService {
       }
       return latest
     } catch let error as LanguageModelSession.GenerationError {
+      log.error("Generation failed: \(String(reflecting: error), privacy: .public)")
       throw ExtractionError(error)
     } catch is CancellationError {
       throw .cancelled
     } catch {
+      log.error("Extraction failed: \(String(reflecting: error), privacy: .public)")
       throw .failed
     }
   }
