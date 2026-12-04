@@ -10,6 +10,7 @@ struct ScanFlowView: View {
   @State private var model = ScanViewModel()
   @State private var isScanning = false
   @State private var photo: PhotosPickerItem?
+  @State private var isPickingPhoto = false
   @State private var isEnteringByHand = false
 
   var body: some View {
@@ -42,6 +43,7 @@ struct ScanFlowView: View {
         }
         .ignoresSafeArea()
       }
+      .photosPicker(isPresented: $isPickingPhoto, selection: $photo, matching: .images)
       .onChange(of: photo) { _, item in
         guard let item else { return }
         photo = nil
@@ -89,10 +91,8 @@ struct ScanFlowView: View {
           Button("Open Settings", systemImage: "gear") { openSettings() }
             .frame(minHeight: 44)
         }
-        PhotosPicker(selection: $photo, matching: .images) {
-          Label("Choose a photo", systemImage: "photo")
-        }
-        .frame(minHeight: 44)
+        Button("Choose a photo", systemImage: "photo") { isPickingPhoto = true }
+          .frame(minHeight: 44)
       } footer: {
         Text("Lay the label flat, use good light, and fill the frame with the label.")
       }
