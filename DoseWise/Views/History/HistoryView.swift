@@ -11,11 +11,11 @@ struct HistoryView: View {
   var body: some View {
     let now = Date.now
     let calendar = Calendar.current
-    let records =
+    let records = Adherence.history(
       allDoses
-      .filter { medication == nil || $0.medication?.reference == medication?.reference }
-      .filter { $0.scheduledAt <= now }
-      .map(\.record)
+        .filter { medication == nil || $0.medication?.reference == medication?.reference }
+        .map(\.record),
+      now: now)
     let names = Dictionary(
       allDoses.compactMap { dose in
         dose.medication.map { (dose.notificationID, $0.drugName) }

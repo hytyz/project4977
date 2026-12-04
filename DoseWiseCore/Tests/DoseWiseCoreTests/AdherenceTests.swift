@@ -98,3 +98,14 @@ func missedIsDerivedFromTheGracePeriod(stored: DoseStatus, hoursAgo: Double, exp
 func upcomingMeansPendingAndNotYetTime(stored: DoseStatus, hoursAgo: Double, expected: Bool) {
   #expect(Adherence.isUpcoming(record("a", hoursAgo: hoursAgo, stored), now: now) == expected)
 }
+
+@Test func historyKeepsRecordedFutureDosesAndDropsUpcomingOnes() {
+  let records = [
+    record("past", hoursAgo: 2, .pending),
+    record("takenEarly", hoursAgo: -3, .taken),
+    record("skippedEarly", hoursAgo: -3, .skipped),
+    record("upcoming", hoursAgo: -3, .pending),
+  ]
+  #expect(Adherence.history(records, now: now).map(\.id) == ["past", "takenEarly", "skippedEarly"])
+  #expect(Adherence.history([], now: now).isEmpty)
+}
