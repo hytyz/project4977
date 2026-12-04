@@ -83,6 +83,13 @@ public struct MedicationDraft: Sendable, Equatable, Codable {
       }
     )
   }
+
+  public func isRelevant(_ field: Field) -> Bool {
+    switch field {
+    case .intervalHours: frequency == .everyFewHours || intervalHours != nil
+    default: true
+    }
+  }
 }
 
 public struct OCRLine: Sendable, Equatable, Codable {

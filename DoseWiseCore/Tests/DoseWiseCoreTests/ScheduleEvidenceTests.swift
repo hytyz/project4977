@@ -76,7 +76,19 @@ private func labelSpecs() throws -> [(String, LabelSpec)] {
   for (name, spec) in specs where spec.expected.frequency != .notStated {
     let lines = spec.printedText.map { OCRLine(text: $0, confidence: 1) }
     let concerns = Grounding.validate(spec.expected, against: lines)
-    #expect(concerns[.frequency] == nil, "\(name)")
-    #expect(concerns[.mealTiming] == nil, "\(name)")
+    let wording = { (field: Field) in
+      concerns[field, default: []].filter { $0 != .instructionOnLabel }
+    }
+    #expect(wording(.frequency).isEmpty, "\(name)")
+    #expect(wording(.mealTiming).isEmpty, "\(name)")
   }
+}
+
+@Test func onlyThePromptInjectionMockLabelContainsInstructions() throws {
+  let flagged = try labelSpecs()
+    .filter { _, spec in
+      LabelInstructions.found(in: spec.printedText.map { OCRLine(text: $0, confidence: 1) })
+    }
+    .map(\.0)
+  #expect(flagged == ["L15.json"])
 }

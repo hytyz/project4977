@@ -42,8 +42,8 @@ struct MedicationEditorView: View {
       MedicationForm(draft: $draft, schedule: $schedule, acknowledged: $acknowledged)
       if !blockers.isEmpty {
         Section {
-          ForEach(blockers, id: \.self) { blocker in
-            Label(blocker.message, systemImage: "info.circle")
+          ForEach(ReviewBlocker.messages(blockers), id: \.self) { message in
+            Label(message, systemImage: "info.circle")
           }
         } header: {
           Text("Before you save")
@@ -119,6 +119,12 @@ struct LabelTextSection: View {
 }
 
 extension ReviewBlocker {
+  static func messages(_ blockers: [ReviewBlocker]) -> [String] {
+    blockers.map(\.message).reduce(into: []) { unique, message in
+      if !unique.contains(message) { unique.append(message) }
+    }
+  }
+
   var message: String {
     switch self {
     case .unacknowledged: String(localized: "Check each highlighted field and tick it.")

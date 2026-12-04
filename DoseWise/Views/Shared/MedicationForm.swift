@@ -10,21 +10,29 @@ struct MedicationForm: View {
   var body: some View {
     Section("Medication") {
       FlaggedField(field: .drugName, concerns: concerns, acknowledged: $acknowledged) {
-        TextField("Drug name", text: $draft.drugName)
-          .textInputAutocapitalization(.words)
+        captioned("Drug name") {
+          TextField("Drug name", text: $draft.drugName)
+            .textInputAutocapitalization(.words)
+        }
       }
       FlaggedField(field: .activeIngredients, concerns: concerns, acknowledged: $acknowledged) {
-        TextField(
-          "Active ingredients, separated by commas",
-          text: listBinding(\.activeIngredients, separator: ","),
-          axis: .vertical
-        )
+        captioned("Active ingredients") {
+          TextField(
+            "Active ingredients, separated by commas",
+            text: listBinding(\.activeIngredients, separator: ","),
+            axis: .vertical
+          )
+        }
       }
       FlaggedField(field: .strength, concerns: concerns, acknowledged: $acknowledged) {
-        TextField("Strength, for example 500 mg", text: optionalBinding(\.strength))
+        captioned("Strength") {
+          TextField("Strength, for example 500 mg", text: optionalBinding(\.strength))
+        }
       }
       FlaggedField(field: .doseAmount, concerns: concerns, acknowledged: $acknowledged) {
-        TextField("Dose, for example 1 tablet", text: optionalBinding(\.doseAmount))
+        captioned("Dose") {
+          TextField("Dose, for example 1 tablet", text: optionalBinding(\.doseAmount))
+        }
       }
     }
     Section("How often") {
@@ -33,10 +41,12 @@ struct MedicationForm: View {
           ForEach(DoseFrequency.allCases, id: \.self) { Text($0.label).tag($0) }
         }
       }
-      if draft.frequency == .everyFewHours {
+      if draft.isRelevant(.intervalHours) {
         FlaggedField(field: .intervalHours, concerns: concerns, acknowledged: $acknowledged) {
-          TextField("Hours between doses", text: numberBinding(\.intervalHours))
-            .keyboardType(.numberPad)
+          captioned("Hours between doses") {
+            TextField("Hours between doses", text: numberBinding(\.intervalHours))
+              .keyboardType(.numberPad)
+          }
         }
       }
       FlaggedField(field: .mealTiming, concerns: concerns, acknowledged: $acknowledged) {
@@ -45,12 +55,14 @@ struct MedicationForm: View {
         }
       }
       FlaggedField(field: .durationDays, concerns: concerns, acknowledged: $acknowledged) {
-        TextField("Number of days (leave empty if ongoing)", text: numberBinding(\.durationDays))
-          .keyboardType(.numberPad)
+        captioned("Duration") {
+          TextField("Number of days (leave empty if ongoing)", text: numberBinding(\.durationDays))
+            .keyboardType(.numberPad)
+        }
       }
     }
     if draft.frequency.hasScheduledDoses {
-      DoseTimesSection(schedule: $schedule, isWeekly: draft.frequency == .weekly)
+      DoseTimesSection(schedule: $schedule, frequency: draft.frequency)
     }
     Section("Warnings") {
       FlaggedField(field: .warnings, concerns: concerns, acknowledged: $acknowledged) {
@@ -61,6 +73,18 @@ struct MedicationForm: View {
         )
         .lineLimit(2...8)
       }
+    }
+  }
+
+  private func captioned(
+    _ title: LocalizedStringKey, @ViewBuilder field: () -> some View
+  ) -> some View {
+    VStack(alignment: .leading, spacing: 2) {
+      Text(title)
+        .font(.caption)
+        .foregroundStyle(.secondary)
+        .accessibilityHidden(true)
+      field()
     }
   }
 
@@ -96,11 +120,11 @@ struct MedicationForm: View {
 
 struct DoseTimesSection: View {
   @Binding var schedule: DoseSchedule
-  let isWeekly: Bool
+  let frequency: DoseFrequency
 
   var body: some View {
     Section {
-      if isWeekly {
+      if frequency == .weekly {
         Picker("Day of the week", selection: weekdayBinding) {
           ForEach(1...7, id: \.self) { day in
             Text(Calendar.current.weekdaySymbols[day - 1]).tag(day)
@@ -122,7 +146,10 @@ struct DoseTimesSection: View {
     } header: {
       Text("Dose times")
     } footer: {
-      Text("Times are set from your meal times. You can change them.")
+      Text(
+        frequency == .everyFewHours
+          ? String(localized: "Times are spaced by the hours between doses. You can change them.")
+          : String(localized: "Times are set from your meal times. You can change them."))
     }
   }
 

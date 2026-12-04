@@ -58,6 +58,8 @@ extension Concern {
     case .inconsistent: String(localized: "This value looks unusual. Please check")
     case .lowConfidence: String(localized: "The label was hard to read here. Please check")
     case .approximate: String(localized: "Only partly matches the label. Please check")
+    case .instructionOnLabel:
+      String(localized: "The label contains instructions to the app. Please check")
     }
   }
 }

@@ -1,10 +1,12 @@
 import DoseWiseCore
 import FoundationModels
+import os
 
 enum ExtractionError: Error, Equatable {
   case tooMuchText
   case blockedBySafety
   case unsupportedLanguage
+  case modelUnavailable
   case cancelled
   case failed
 
@@ -12,6 +14,19 @@ enum ExtractionError: Error, Equatable {
     switch error {
     case .exceededContextWindowSize: self = .tooMuchText
     case .guardrailViolation: self = .blockedBySafety
+    case .unsupportedLanguageOrLocale: self = .unsupportedLanguage
+    case .assetsUnavailable: self = .modelUnavailable
+    default: self = .failed
+    }
+  }
+
+  init(other error: any Error) {
+    guard #available(iOS 27, *), let error = error as? LanguageModelError else {
+      self = .failed
+      return
+    }
+    switch error {
+    case .guardrailViolation, .refusal: self = .blockedBySafety
     case .unsupportedLanguageOrLocale: self = .unsupportedLanguage
     default: self = .failed
     }
@@ -25,6 +40,8 @@ enum ExtractionError: Error, Equatable {
       String(localized: "This label couldn't be processed automatically.")
     case .unsupportedLanguage:
       String(localized: "This language isn't supported for automatic reading.")
+    case .modelUnavailable:
+      AIStatus.modelNotReady.message
     case .cancelled:
       String(localized: "Reading was cancelled.")
     case .failed:
@@ -38,6 +55,7 @@ enum ExtractionError: Error, Equatable {
 
 @MainActor
 final class ExtractionService {
+  private let log = Logger(subsystem: "DoseWise", category: "extraction")
   private var preparedSession: LanguageModelSession?
 
   func prewarm() {
@@ -66,11 +84,15 @@ final class ExtractionService {
       }
       return latest
     } catch let error as LanguageModelSession.GenerationError {
+      log.error("Generation failed: \(String(reflecting: error), privacy: .public)")
       throw ExtractionError(error)
     } catch is CancellationError {
       throw .cancelled
     } catch {
-      throw .failed
+      log.error(
+        "Extraction failed: \(String(reflecting: type(of: error)), privacy: .public) \(String(reflecting: error), privacy: .public)"
+      )
+      throw ExtractionError(other: error)
     }
   }
 

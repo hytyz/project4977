@@ -6,6 +6,7 @@ public enum Concern: Int, Sendable, Codable, CaseIterable, Comparable {
   case inconsistent
   case lowConfidence
   case approximate
+  case instructionOnLabel
 
   public static func < (lhs: Concern, rhs: Concern) -> Bool {
     lhs.rawValue < rhs.rawValue
@@ -40,9 +41,17 @@ public enum Grounding {
       (.durationDays, durationConcerns(draft, label: label, thresholds: thresholds)),
       (.warnings, check(draft.warnings)),
     ]
+    let instructed = LabelInstructions.found(in: lines)
     return Dictionary(
       uniqueKeysWithValues:
         candidates
+        .map { field, concerns in
+          (
+            field,
+            instructed && draft.isRelevant(field)
+              ? concerns.union([.instructionOnLabel]) : concerns
+          )
+        }
         .filter { !$0.1.isEmpty }
         .map { ($0.0, $0.1.sorted()) }
     )

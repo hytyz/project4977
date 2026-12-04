@@ -110,7 +110,8 @@
     }
 
     private static func loadCases() -> [(id: String, testCase: TestLabelCase, url: URL)] {
-      (Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: "TestLabels") ?? [])
+      ["TestLabels", nil]
+        .flatMap { Bundle.main.urls(forResourcesWithExtension: "json", subdirectory: $0) ?? [] }
         .sorted { $0.lastPathComponent < $1.lastPathComponent }
         .compactMap { url in
           guard let data = try? Data(contentsOf: url),
@@ -155,6 +156,19 @@
         }
       }
       .navigationTitle("Evaluation")
+    }
+  }
+
+  extension View {
+    func evaluationOnLaunch() -> some View {
+      task {
+        guard ProcessInfo.processInfo.arguments.contains("-runEvaluation") else { return }
+        let model = EvaluationModel()
+        await model.run()
+        try? model.report.write(
+          to: URL.documentsDirectory.appendingPathComponent("evaluation.md"),
+          atomically: true, encoding: .utf8)
+      }
     }
   }
 #endif

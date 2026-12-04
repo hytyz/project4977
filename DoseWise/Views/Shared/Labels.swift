@@ -49,6 +49,21 @@ extension DoseStatus {
   }
 }
 
+struct DecorativeIconLabelStyle: LabelStyle {
+  func makeBody(configuration: Configuration) -> some View {
+    Label {
+      configuration.title
+    } icon: {
+      configuration.icon.accessibilityHidden(true)
+    }
+    .labelStyle(.titleAndIcon)
+  }
+}
+
+extension LabelStyle where Self == DecorativeIconLabelStyle {
+  static var decorativeIcon: Self { DecorativeIconLabelStyle() }
+}
+
 extension TimeOfDay {
   init(date: Date, calendar: Calendar = .current) {
     let parts = calendar.dateComponents([.hour, .minute], from: date)
