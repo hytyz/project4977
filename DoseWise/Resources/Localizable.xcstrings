@@ -1521,22 +1521,22 @@
         }
       }
     },
-    "The label couldn't be read. Please try again.": {
-      "localizations": {
-        "fr": {
-          "stringUnit": {
-            "state": "translated",
-            "value": "L'étiquette n'a pas pu être lue. Veuillez réessayer."
-          }
-        }
-      }
-    },
     "The label contains instructions to the app. Please check": {
       "localizations": {
         "fr": {
           "stringUnit": {
             "state": "translated",
             "value": "L'étiquette contient des instructions destinées à l'application. Veuillez vérifier"
+          }
+        }
+      }
+    },
+    "The label couldn't be read. Please try again.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette n'a pas pu être lue. Veuillez réessayer."
           }
         }
       }
@@ -1651,6 +1651,16 @@
         }
       }
     },
+    "Times are spaced by the hours between doses. You can change them.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Les heures sont espacées selon l'intervalle entre les doses. Vous pouvez les modifier."
+          }
+        }
+      }
+    },
     "Today": {
       "localizations": {
         "fr": {
@@ -1751,6 +1761,16 @@
         }
       }
     },
+    "Upcoming": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À venir"
+          }
+        }
+      }
+    },
     "Warnings": {
       "localizations": {
         "fr": {
@@ -1777,6 +1797,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Avec de la nourriture"
+          }
+        }
+      }
+    },
+    "You already take another medication called %@. Both contain %@.": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Vous prenez déjà un autre médicament nommé %1$@. Les deux contiennent %2$@."
           }
         }
       }
@@ -1817,6 +1847,22 @@
           "stringUnit": {
             "state": "translated",
             "value": "Votre prochaine dose : %@."
+          }
+        }
+      }
+    },
+    "dose.action.taken": {
+      "localizations": {
+        "en": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Taken"
+          }
+        },
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "J'ai pris"
           }
         }
       }
