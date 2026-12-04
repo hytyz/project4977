@@ -9,7 +9,6 @@ final class Preferences {
     static let anchors = "anchors"
     static let graceMinutes = "graceMinutes"
     static let leadMinutes = "reminderLeadMinutes"
-    static let onboardingSeen = "onboardingSeen"
     static let keepSourceText = "keepSourceText"
   }
 
@@ -23,9 +22,6 @@ final class Preferences {
   }
   var leadMinutes: Int {
     didSet { defaults.set(leadMinutes, forKey: Key.leadMinutes) }
-  }
-  var onboardingSeen: Bool {
-    didSet { defaults.set(onboardingSeen, forKey: Key.onboardingSeen) }
   }
   var keepSourceText: Bool {
     didSet { defaults.set(keepSourceText, forKey: Key.keepSourceText) }
@@ -42,7 +38,6 @@ final class Preferences {
       .flatMap { try? JSONDecoder().decode(DailyAnchors.self, from: $0) } ?? .standard
     self.graceMinutes = defaults.object(forKey: Key.graceMinutes) as? Int ?? 60
     self.leadMinutes = defaults.object(forKey: Key.leadMinutes) as? Int ?? 0
-    self.onboardingSeen = defaults.bool(forKey: Key.onboardingSeen)
     self.keepSourceText = defaults.object(forKey: Key.keepSourceText) as? Bool ?? true
   }
 }
