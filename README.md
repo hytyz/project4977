@@ -20,7 +20,7 @@ The app also supports Siri and Shortcuts, English and French, Dynamic Type at al
 
 ## Requirements
 
-- Mac with Apple silicon, macOS 26, Xcode 27
+- Mac with Apple silicon, macOS 26, Xcode 27.2 or later
 - iOS 26 simulator or device
 - Automatic extraction needs Apple Intelligence: iPhone 15 Pro or later, or the simulator on a Mac with Apple Intelligence on
 
@@ -42,7 +42,7 @@ xcodebuild test -scheme DoseWise -destination 'platform=iOS Simulator,name=iPhon
 
 ## Evaluation
 
-`TestLabels/` has mock labels: `Lxx.json` (label text, variation, expected values) and `Lxx.png` (the photo). In a Debug build, **Settings › Evaluation (debug)** runs every label through the pipeline and copies a Markdown report with field accuracy, flag precision and recall, invented numbers, and timings.
+`TestLabels/` has mock labels: `Lxx.json` (label text, variation, expected values) and `Lxx.png` (the photos). In a Debug build, **Settings › Evaluation (debug)** runs every label through the pipeline and copies a Markdown report with field accuracy, flag precision and recall, invented numbers, and timings.
 
 ## Project structure
 
@@ -58,7 +58,7 @@ DoseWise/
   Resources/    string catalogs, ingredients.json
 DoseWiseTests/  SwiftData and mapping tests
 TestLabels/     mock labels for the evaluation
-docs/           report, architecture diagram, presentation notes
+docs/           report, presentation, proposal, screenshots
 ```
 
 ## Privacy and safety
