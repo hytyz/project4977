@@ -20,6 +20,18 @@ enum ExtractionError: Error, Equatable {
     }
   }
 
+  init(other error: any Error) {
+    guard #available(iOS 27, *), let error = error as? LanguageModelError else {
+      self = .failed
+      return
+    }
+    switch error {
+    case .guardrailViolation, .refusal: self = .blockedBySafety
+    case .unsupportedLanguageOrLocale: self = .unsupportedLanguage
+    default: self = .failed
+    }
+  }
+
   var message: String {
     switch self {
     case .tooMuchText:
@@ -77,8 +89,10 @@ final class ExtractionService {
     } catch is CancellationError {
       throw .cancelled
     } catch {
-      log.error("Extraction failed: \(String(reflecting: error), privacy: .public)")
-      throw .failed
+      log.error(
+        "Extraction failed: \(String(reflecting: type(of: error)), privacy: .public) \(String(reflecting: error), privacy: .public)"
+      )
+      throw ExtractionError(other: error)
     }
   }
 
