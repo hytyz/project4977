@@ -56,6 +56,7 @@ struct DecorativeIconLabelStyle: LabelStyle {
     } icon: {
       configuration.icon.accessibilityHidden(true)
     }
+    .labelStyle(.titleAndIcon)
   }
 }
 
