@@ -21,6 +21,16 @@
         }
       }
     },
+    "%lld minutes before": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "%lld minutes avant"
+          }
+        }
+      }
+    },
     "%lld missed": {
       "localizations": {
         "fr": {
@@ -187,6 +197,16 @@
           "stringUnit": {
             "state": "translated",
             "value": "Demandez à votre pharmacien avant de les prendre ensemble."
+          }
+        }
+      }
+    },
+    "At the dose time": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "À l'heure de la dose"
           }
         }
       }
@@ -1207,6 +1227,26 @@
           "stringUnit": {
             "state": "translated",
             "value": "Enregistre la dose prévue maintenant comme prise, après votre confirmation."
+          }
+        }
+      }
+    },
+    "Remind me": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Me rappeler"
+          }
+        }
+      }
+    },
+    "Reminders": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "Rappels"
           }
         }
       }

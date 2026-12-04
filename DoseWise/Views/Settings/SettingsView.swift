@@ -26,6 +26,21 @@ struct SettingsView: View {
         Text("New medications use these times. Existing ones keep their own times.")
       }
       Section {
+        Picker("Remind me", selection: $preferences.leadMinutes) {
+          ForEach(Preferences.leadChoices, id: \.self) { minutes in
+            Text(
+              minutes == 0
+                ? String(localized: "At the dose time")
+                : String(localized: "\(minutes) minutes before")
+            )
+            .tag(minutes)
+          }
+        }
+        .frame(minHeight: 44)
+      } header: {
+        Text("Reminders")
+      }
+      Section {
         Stepper(
           "Mark as missed after \(preferences.graceMinutes) minutes",
           value: $preferences.graceMinutes,

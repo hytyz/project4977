@@ -33,6 +33,8 @@ final class Preferences {
 
   var grace: TimeInterval { TimeInterval(graceMinutes * 60) }
 
+  static let leadChoices = [0, 5, 10, 15, 30]
+
   init(defaults: UserDefaults = .standard) {
     self.defaults = defaults
     self.anchors =
