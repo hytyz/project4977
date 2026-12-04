@@ -122,7 +122,10 @@ struct DoseTimesSection: View {
     } header: {
       Text("Dose times")
     } footer: {
-      Text("Times are set from your meal times. You can change them.")
+      Text(
+        frequency == .everyFewHours
+          ? String(localized: "Times are spaced by the hours between doses. You can change them.")
+          : String(localized: "Times are set from your meal times. You can change them."))
     }
   }
 
