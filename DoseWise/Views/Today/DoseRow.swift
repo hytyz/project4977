@@ -6,24 +6,27 @@ struct DoseRow: View {
   let now: Date
   let grace: TimeInterval
   let onRecord: (DoseEvent, DoseStatus) -> Void
+  @Environment(\.dynamicTypeSize) private var dynamicTypeSize
 
   private var status: DoseStatus {
     Adherence.status(of: dose.record, now: now, grace: grace)
+  }
+
+  private var isStacked: Bool { dynamicTypeSize.isAccessibilitySize }
+
+  private var layout: AnyLayout {
+    isStacked
+      ? AnyLayout(VStackLayout(alignment: .leading, spacing: 8))
+      : AnyLayout(HStackLayout(alignment: .firstTextBaseline))
   }
 
   var body: some View {
     VStack(alignment: .leading, spacing: 10) {
       details
       if dose.status == .pending {
-        ViewThatFits(in: .horizontal) {
-          HStack {
-            takenButton
-            skipButton
-          }
-          VStack(alignment: .leading) {
-            takenButton
-            skipButton
-          }
+        layout {
+          takenButton
+          skipButton
         }
       } else {
         Button("Undo", systemImage: "arrow.uturn.backward") { onRecord(dose, .pending) }
@@ -35,7 +38,9 @@ struct DoseRow: View {
     .accessibilityElement(children: .combine)
     .accessibilityActions {
       if dose.status == .pending {
-        Button("Taken") { onRecord(dose, .taken) }
+        Button(String(localized: "dose.action.taken", defaultValue: "Taken")) {
+          onRecord(dose, .taken)
+        }
         Button("Skip") { onRecord(dose, .skipped) }
       } else {
         Button("Undo") { onRecord(dose, .pending) }
@@ -45,11 +50,14 @@ struct DoseRow: View {
 
   private var details: some View {
     VStack(alignment: .leading, spacing: 4) {
-      HStack(alignment: .firstTextBaseline) {
-        Text(dose.scheduledAt, style: .time)
+      layout {
+        time
           .font(.title3.bold())
-        Spacer()
-        Label(status.label, systemImage: status.systemImage)
+        if !isStacked {
+          Spacer()
+        }
+        statusLabel
+          .labelStyle(.decorativeIcon)
           .font(.subheadline)
           .foregroundStyle(status == .missed ? .orange : .secondary)
       }
@@ -62,18 +70,43 @@ struct DoseRow: View {
     }
   }
 
+  private var time: Text {
+    Calendar.current.isDate(dose.scheduledAt, inSameDayAs: now)
+      ? Text(dose.scheduledAt, style: .time)
+      : Text(dose.scheduledAt.formatted(.dateTime.weekday(.wide).hour().minute()))
+  }
+
+  private var statusLabel: some View {
+    Adherence.isUpcoming(dose.record, now: now)
+      ? Label(String(localized: "Upcoming"), systemImage: "calendar")
+      : Label(status.label, systemImage: status.systemImage)
+  }
+
   private var takenButton: some View {
-    Button("Taken", systemImage: "checkmark") { onRecord(dose, .taken) }
-      .buttonStyle(.borderedProminent)
-      .controlSize(.large)
-      .frame(minHeight: 44)
+    Button {
+      onRecord(dose, .taken)
+    } label: {
+      buttonLabel(
+        String(localized: "dose.action.taken", defaultValue: "Taken"), systemImage: "checkmark")
+    }
+    .buttonStyle(.borderedProminent)
+    .controlSize(.large)
   }
 
   private var skipButton: some View {
-    Button("Skip", systemImage: "forward") { onRecord(dose, .skipped) }
-      .buttonStyle(.bordered)
-      .controlSize(.large)
-      .frame(minHeight: 44)
+    Button {
+      onRecord(dose, .skipped)
+    } label: {
+      buttonLabel(String(localized: "Skip"), systemImage: "forward")
+    }
+    .buttonStyle(.bordered)
+    .controlSize(.large)
+  }
+
+  private func buttonLabel(_ title: String, systemImage: String) -> some View {
+    Label(title, systemImage: systemImage)
+      .labelStyle(.decorativeIcon)
+      .frame(maxWidth: isStacked ? .infinity : nil, minHeight: 44)
   }
 
   private func summary(of medication: Medication) -> String {
