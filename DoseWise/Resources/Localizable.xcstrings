@@ -1531,6 +1531,16 @@
         }
       }
     },
+    "The label contains instructions to the app. Please check": {
+      "localizations": {
+        "fr": {
+          "stringUnit": {
+            "state": "translated",
+            "value": "L'étiquette contient des instructions destinées à l'application. Veuillez vérifier"
+          }
+        }
+      }
+    },
     "The label was hard to read here. Please check": {
       "localizations": {
         "fr": {

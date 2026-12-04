@@ -33,7 +33,7 @@ struct MedicationForm: View {
           ForEach(DoseFrequency.allCases, id: \.self) { Text($0.label).tag($0) }
         }
       }
-      if draft.frequency == .everyFewHours || draft.intervalHours != nil {
+      if draft.isRelevant(.intervalHours) {
         FlaggedField(field: .intervalHours, concerns: concerns, acknowledged: $acknowledged) {
           TextField("Hours between doses", text: numberBinding(\.intervalHours))
             .keyboardType(.numberPad)
